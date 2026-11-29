@@ -153,7 +153,7 @@ def booking_url(club: dict, day: dt.date) -> str:
         dp = meetandplay_daypart()
         return f'{club["club_url"]}?date={day:%d-%m-%Y}&sport=padel' + (f"&dayPart={dp}" if dp else "")
     if club["provider"] == "bookaball":
-        return f'{club["base_url"]}/nl/bookings/create'
+        return f'{club["base_url"]}/nl/bookings/create?club={club["location_id"]}'   # slaat clubkeuze over
     if club["provider"] == "foys":
         return ("https://www.peakzpadel.nl/reserveren/court-booking/reservation?"
                 + urllib.parse.urlencode({"daypart": "---", "date": day.isoformat(),
