@@ -8,6 +8,33 @@
     "21:00"
   ],
   "errors": [],
+  "reminders": [
+    {
+      "key": "degeeren",
+      "club": "De Geeren Baarn",
+      "on": true
+    },
+    {
+      "key": "peakz-amersfoort",
+      "club": "Peakz Amersfoort",
+      "on": true
+    },
+    {
+      "key": "kees-bilthoven",
+      "club": "Kees Bilthoven",
+      "on": true
+    },
+    {
+      "key": "plaza-amersfoort",
+      "club": "Plaza Padel Amersfoort",
+      "on": true
+    },
+    {
+      "key": "plaza-laren",
+      "club": "Plaza Padel Laren",
+      "on": true
+    }
+  ],
   "days": [
     {
       "date": "02-12-2026",
@@ -40,7 +67,8 @@
           "url": "https://playtomic.com/clubs/plaza-padel-laren",
           "auto": false
         }
-      ]
+      ],
+      "opens": []
     },
     {
       "date": "09-12-2026",
@@ -73,6 +101,14 @@
           "url": "https://playtomic.com/clubs/plaza-padel-laren",
           "auto": false
         }
+      ],
+      "opens": [
+        {
+          "club": "De Geeren Baarn",
+          "at": "2026-11-29T20:00",
+          "auto": true,
+          "reminder": true
+        }
       ]
     },
     {
@@ -82,19 +118,110 @@
       "slots": [],
       "links": [
         {
-          "club": "Kees Bilthoven",
-          "url": "https://sportcentrumkees.bookaball.com/nl/bookings/create",
+          "club": "Peakz Amersfoort",
+          "url": "https://www.peakzpadel.nl/reserveren/court-booking/reservation?daypart=---&date=2026-12-16&location=cupra-padel-dome",
           "auto": true
         },
         {
+          "club": "Kees Bilthoven",
+          "url": "https://sportcentrumkees.bookaball.com/nl/bookings/create",
+          "auto": true
+        }
+      ],
+      "opens": [
+        {
+          "club": "De Geeren Baarn",
+          "at": "2026-12-06T20:00",
+          "auto": true,
+          "reminder": true
+        },
+        {
           "club": "Plaza Padel Amersfoort",
-          "url": "https://playtomic.com/clubs/plaza-padel-amersfoort",
-          "auto": false
+          "at": "2026-12-02T00:00",
+          "auto": false,
+          "reminder": true
         },
         {
           "club": "Plaza Padel Laren",
-          "url": "https://playtomic.com/clubs/plaza-padel-laren",
-          "auto": false
+          "at": "2026-12-02T00:00",
+          "auto": false,
+          "reminder": true
+        }
+      ]
+    },
+    {
+      "date": "23-12-2026",
+      "iso": "2026-12-23",
+      "weekday": "woensdag",
+      "slots": [
+        {
+          "club": "Peakz Amersfoort",
+          "start": "20:30",
+          "time": "20:30 - 21:30",
+          "durations": "60/90 min",
+          "court": "Baan 4",
+          "price": "€ 38,00 (60 min)",
+          "booking_url": "https://www.peakzpadel.nl/reserveren/court-booking/reservation?daypart=---&date=2026-12-23&location=cupra-padel-dome"
+        },
+        {
+          "club": "Peakz Amersfoort",
+          "start": "21:00",
+          "time": "21:00 - 22:00",
+          "durations": "60/120 min",
+          "court": "Baan 2",
+          "price": "€ 38,00 (60 min)",
+          "booking_url": "https://www.peakzpadel.nl/reserveren/court-booking/reservation?daypart=---&date=2026-12-23&location=cupra-padel-dome"
+        },
+        {
+          "club": "Peakz Amersfoort",
+          "start": "21:00",
+          "time": "21:00 - 22:00",
+          "durations": "60/120 min",
+          "court": "Baan 3",
+          "price": "€ 38,00 (60 min)",
+          "booking_url": "https://www.peakzpadel.nl/reserveren/court-booking/reservation?daypart=---&date=2026-12-23&location=cupra-padel-dome"
+        },
+        {
+          "club": "Peakz Amersfoort",
+          "start": "21:00",
+          "time": "21:00 - 22:00",
+          "durations": "60/120 min",
+          "court": "Pon Centre Court",
+          "price": "€ 38,00 (60 min)",
+          "booking_url": "https://www.peakzpadel.nl/reserveren/court-booking/reservation?daypart=---&date=2026-12-23&location=cupra-padel-dome"
+        }
+      ],
+      "links": [
+        {
+          "club": "Peakz Amersfoort",
+          "url": "https://www.peakzpadel.nl/reserveren/court-booking/reservation?daypart=---&date=2026-12-23&location=cupra-padel-dome",
+          "auto": true
+        }
+      ],
+      "opens": [
+        {
+          "club": "De Geeren Baarn",
+          "at": "2026-12-13T20:00",
+          "auto": true,
+          "reminder": true
+        },
+        {
+          "club": "Kees Bilthoven",
+          "at": "2026-12-02T00:00",
+          "auto": true,
+          "reminder": true
+        },
+        {
+          "club": "Plaza Padel Amersfoort",
+          "at": "2026-12-09T00:00",
+          "auto": false,
+          "reminder": true
+        },
+        {
+          "club": "Plaza Padel Laren",
+          "at": "2026-12-09T00:00",
+          "auto": false,
+          "reminder": true
         }
       ]
     }

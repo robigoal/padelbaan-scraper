@@ -1,4 +1,12 @@
 {
-  "available": [],
-  "failures": {}
+  "available": [
+    "peakz-amersfoort 23-12-2026 20:30 Baan 4",
+    "peakz-amersfoort 23-12-2026 21:00 Baan 2",
+    "peakz-amersfoort 23-12-2026 21:00 Baan 3",
+    "peakz-amersfoort 23-12-2026 21:00 Pon Centre Court"
+  ],
+  "failures": {},
+  "reminders_sent": [
+    "day 2026-11-29"
+  ]
 }
