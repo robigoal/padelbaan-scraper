@@ -54,7 +54,7 @@
         },
         {
           "club": "Kees Bilthoven",
-          "url": "https://sportcentrumkees.bookaball.com/nl/bookings/create",
+          "url": "https://sportcentrumkees.bookaball.com/nl/bookings/create?club=195",
           "auto": true
         },
         {
@@ -88,7 +88,7 @@
         },
         {
           "club": "Kees Bilthoven",
-          "url": "https://sportcentrumkees.bookaball.com/nl/bookings/create",
+          "url": "https://sportcentrumkees.bookaball.com/nl/bookings/create?club=195",
           "auto": true
         },
         {
@@ -124,7 +124,7 @@
         },
         {
           "club": "Kees Bilthoven",
-          "url": "https://sportcentrumkees.bookaball.com/nl/bookings/create",
+          "url": "https://sportcentrumkees.bookaball.com/nl/bookings/create?club=195",
           "auto": true
         }
       ],
