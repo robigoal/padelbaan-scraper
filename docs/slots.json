@@ -102,14 +102,7 @@
           "auto": false
         }
       ],
-      "opens": [
-        {
-          "club": "De Geeren Baarn",
-          "at": "2026-11-29T20:00",
-          "auto": true,
-          "reminder": true
-        }
-      ]
+      "opens": []
     },
     {
       "date": "16-12-2026",
