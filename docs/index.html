@@ -88,6 +88,10 @@
   .chips { display: grid; gap: 6px; }
   .chips.days { grid-template-columns: repeat(7, 1fr); }
   .chips.times { grid-template-columns: repeat(5, 1fr); }
+  .chips.clubs { grid-template-columns: repeat(2, 1fr); }
+  .chips.clubs .chip span { padding: 9px 6px; }
+  .opens { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+  .opens div { margin-top: 2px; }
   .chip input { position: absolute; opacity: 0; pointer-events: none; }
   .chip span {
     display: block; text-align: center; padding: 9px 0; border-radius: 10px; font-size: 14px;
@@ -126,12 +130,15 @@
 <main>
   <div class="wrap">
     <section id="settings" class="day settings" hidden>
-      <h2>Tijden instellen</h2>
+      <h2>Tijden en herinneringen</h2>
       <p class="small">Geldt voor alle clubs. Indoor en dubbelbaan blijven altijd aan.</p>
       <h3>Dagen</h3>
       <div class="chips days" id="dayChips"></div>
       <h3>Starttijden</h3>
       <div class="chips times" id="timeChips"></div>
+      <h3>Herinneringen 🔔</h3>
+      <div class="chips clubs" id="clubChips"></div>
+      <p class="small">Push vlak voordat boeken voor jouw avonden opengaat (ook om 00:00), plus overdag één overzicht van wat er die dag opengaat.</p>
       <h3>GitHub-token</h3>
       <div class="tokenrow">
         <input class="field" id="token" type="password" name="padel-token" autocomplete="one-time-code" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="github_pat_…">
@@ -150,6 +157,13 @@
         <li><b>Kees</b>: de boekpagina van Sportcentrum Kees opent. Kies padel, de datum en tijd, en reken af (kan ook in de Meet &amp; Play-app).</li>
         <li><b>Plaza Padel</b> (met *): wordt niet automatisch gecheckt. De link opent Playtomic; boeken en betalen gaat in de Playtomic-app.</li>
       </ol>
+      <b>Wanneer gaat boeken open?</b>
+      <ol>
+        <li><b>De Geeren</b>: elke starttijd precies 10 dagen vooraf (wo 20:00 → 10 dagen eerder om 20:00).</li>
+        <li><b>Kees</b>: 21 dagen vooraf, om 00:00.</li>
+        <li><b>Peakz</b>: 28 dagen vooraf, om 00:00.</li>
+        <li><b>Plaza</b>: 14 dagen vooraf, om 00:00 (aangenomen, niet gecontroleerd).</li>
+      </ol>
     </div>
   </div>
 </main>
@@ -167,6 +181,13 @@ const MONTHS = ["jan","feb","mrt","apr","mei","jun","jul","aug","sep","okt","nov
 const DAY_SHORT = ["ma","di","wo","do","vr","za","zo"];
 const SETTINGS_DISPATCH = `https://api.github.com/repos/${REPO}/actions/workflows/settings.yml/dispatches`;
 const TOKEN_KEY = "padel_github_token";
+const DEFAULT_REMINDERS = [
+  { key: "degeeren", club: "De Geeren Baarn", on: true },
+  { key: "peakz-amersfoort", club: "Peakz Amersfoort", on: true },
+  { key: "kees-bilthoven", club: "Kees Bilthoven", on: true },
+  { key: "plaza-amersfoort", club: "Plaza Padel Amersfoort", on: true },
+  { key: "plaza-laren", club: "Plaza Padel Laren", on: true },
+];
 const ALL_TIMES = [];
 for (let m = 8 * 60; m <= 22 * 60; m += 30) ALL_TIMES.push(`${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`);
 let currentData = null;
@@ -230,7 +251,25 @@ function summaryText(data) {
   const contiguous = times.every((t, i) => i === 0 || toMin(t) - toMin(times[i - 1]) === 30);
   const timeTxt = !times.length ? "" : times.length === 1 ? `start ${times[0]}`
     : contiguous ? `start ${times[0]}–${times.at(-1)}` : `start ${times.join(", ")}`;
-  return [dayTxt.charAt(0).toUpperCase() + dayTxt.slice(1), timeTxt, "indoor dubbel"].filter(Boolean).join(" · ");
+  const rem = (data.reminders || []).filter((r) => r.on).length;
+  const remTxt = data.reminders ? (rem ? `🔔 ${rem}` : "🔕") : "";
+  return [dayTxt.charAt(0).toUpperCase() + dayTxt.slice(1), timeTxt, "indoor dubbel", remTxt].filter(Boolean).join(" · ");
+}
+
+// "2026-12-02T00:00" -> "vannacht 00:00" / "vandaag 20:00" / "morgen 20:00" / "wo 9 dec 20:00"
+function whenLabel(at) {
+  const [date, time] = at.split("T");
+  const d = new Date(`${date}T12:00`);
+  const t = new Date(); t.setHours(12, 0, 0, 0);
+  const diff = Math.round((d - t) / 86400000);
+  if (diff === 0) return `vandaag ${time}`;
+  if (diff === 1) return time === "00:00" ? "vannacht 00:00" : `morgen ${time}`;
+  return `${DAY_SHORT[(d.getDay() + 6) % 7]} ${d.getDate()} ${MONTHS[d.getMonth()]} ${time}`;
+}
+
+function localIsoNow() {
+  const d = new Date();
+  return `${todayIso()}T${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
 }
 
 function render(data) {
@@ -247,10 +286,14 @@ function render(data) {
   const notice = (data.errors || []).length
     ? `<div class="notice">Bij ${esc(data.errors.join(" en "))} lukte de laatste check niet; die banen ontbreken mogelijk.</div>`
     : "";
+  const nowIso = localIsoNow();
   $("days").innerHTML = notice + days.map((day) => {
     const slots = day.slots || [];
     const n = slots.length;
-    const badge = n ? `<span class="badge free">${n} vrij</span>` : `<span class="badge">vol</span>`;
+    const opens = (day.opens || []).filter((o) => o.at > nowIso);
+    const anyOpen = (day.links || []).some((l) => l.auto);
+    const badge = n ? `<span class="badge free">${n} vrij</span>`
+      : `<span class="badge">${anyOpen ? "vol" : "nog niet open"}</span>`;
     const body = n
       ? slots.map((s) => `
           <div class="slot">
@@ -259,11 +302,15 @@ function render(data) {
             <div class="slot-meta">${esc(s.court)} · ${esc(s.durations)} · <span style="white-space:nowrap">${esc(s.price)}</span></div>
             <a class="book" href="${esc(s.booking_url)}" target="_blank" rel="noopener">Boek ${esc(s.start)} →</a>
           </div>`).join("")
-      : `<p class="none">Geen dubbelbaan vrij om ${esc((data.start_times || []).join(", "))}.</p>`;
+      : anyOpen ? `<p class="none">Geen dubbelbaan vrij om ${esc((data.start_times || []).join(", "))}.</p>` : "";
+    const opensHtml = opens.length
+      ? `<div class="opens">Nog niet boekbaar:${opens.map((o) =>
+          `<div>${esc(o.club)}${o.auto ? "" : "*"}: opent ${esc(whenLabel(o.at))}${o.reminder ? " 🔔" : ""}</div>`).join("")}</div>`
+      : "";
     const links = (day.links || []).map((l) =>
       `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.club)}${l.auto ? "" : "*"}</a>`).join(" ");
     return `<section class="day"><div class="day-head"><h2>${esc(dayLabel(day))}</h2>${badge}</div>${body}`
-      + (links ? `<div class="links">Zelf kijken:<br>${links}</div>` : "") + `</section>`;
+      + (links ? `<div class="links">Zelf kijken:<br>${links}</div>` : "") + opensHtml + `</section>`;
   }).join("");
 }
 
@@ -292,11 +339,18 @@ function buildChips() {
     `<label class="chip"><input type="checkbox" name="time" value="${t}"><span>${t}</span></label>`).join("");
 }
 
+function buildClubChips() {
+  const list = currentData?.reminders || DEFAULT_REMINDERS;
+  $("clubChips").innerHTML = list.map((r) =>
+    `<label class="chip"><input type="checkbox" name="reminder" value="${esc(r.key)}"${r.on ? " checked" : ""}><span>${esc(r.club.replace("Padel ", ""))}</span></label>`).join("");
+}
+
 function fillSettings() {
   const days = new Set((currentData?.weekdays || [2, 3]).map(String));
   const times = new Set(currentData?.start_times || ["20:00", "20:30", "21:00"]);
   document.querySelectorAll('input[name="day"]').forEach((el) => { el.checked = days.has(el.value); });
   document.querySelectorAll('input[name="time"]').forEach((el) => { el.checked = times.has(el.value); });
+  buildClubChips();
   const saved = store.get();
   $("token").value = "";
   $("token").placeholder = saved ? "Token opgeslagen op dit toestel" : "github_pat_…";
@@ -310,6 +364,7 @@ function fillSettings() {
 async function saveSettings() {
   const days = [...document.querySelectorAll('input[name="day"]:checked')].map((el) => el.value);
   const times = [...document.querySelectorAll('input[name="time"]:checked')].map((el) => el.value);
+  const reminders = [...document.querySelectorAll('input[name="reminder"]:checked')].map((el) => el.value);
   const msg = $("saveMsg");
   msg.classList.remove("err");
   if (!days.length || !times.length) { msg.textContent = "Kies minstens één dag en één starttijd."; msg.classList.add("err"); return; }
@@ -327,11 +382,12 @@ async function saveSettings() {
       method: "POST",
       headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json",
                  "X-GitHub-Api-Version": "2022-11-28", "Content-Type": "application/json" },
-      body: JSON.stringify({ ref: "main", inputs: { weekdays: days.join(","), start_times: times.join(",") } }),
+      body: JSON.stringify({ ref: "main", inputs: { weekdays: days.join(","), start_times: times.join(","),
+                                                 reminders: reminders.join(",") || "none" } }),
     });
     if (r.status === 204) {
       store.set(token);
-      msg.textContent = "Opgeslagen! Over ongeveer een minuut zijn je nieuwe tijden actief; de lijst ververst vanzelf.";
+      msg.textContent = "Opgeslagen! Over ongeveer een minuut zijn je nieuwe instellingen actief; de lijst ververst vanzelf.";
       setTimeout(load, 75000); setTimeout(load, 150000);
       fillTokenOnly();
     } else if (r.status === 401) {

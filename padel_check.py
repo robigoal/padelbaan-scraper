@@ -19,6 +19,10 @@ Gebruik:
   python3 padel_check.py --dry-run    # check en print alleen, geen Slack, niets opslaan
   python3 padel_check.py --test-slack # stuur een testbericht naar Slack
   python3 padel_check.py --test-ntfy  # stuur een testpush naar de ntfy-app
+  python3 padel_check.py --test-reminder  # voorbeeld van een herinnering (eerstvolgende opening)
+
+Herinneringen (per club aan/uit in de app): vlak voordat boeken voor een gekozen avond
+opengaat een push, en overdag één overzicht van wat er vandaag/vannacht opengaat.
 
 Configuratie: SLACK_WEBHOOK_URL en NTFY_TOPIC in .env naast dit script (of als omgevingsvariabelen).
 Alleen standaardbibliotheek, geen pip install nodig.
@@ -45,6 +49,39 @@ CONFIG_FILE = HERE / "config.json"               # dagen + starttijden; aanpasba
 WEEKDAY_NAMES = ["maandag", "dinsdag", "woensdag", "donderdag", "vrijdag", "zaterdag", "zondag"]
 DEFAULT_CONFIG = {"weekdays": [2, 3], "start_times": ["20:00", "20:30", "21:00"]}  # ma=0 ... zo=6
 FAILURES_BEFORE_ALERT = 3                        # na zoveel mislukte runs op rij: melding
+PRE_REMINDER = (dt.timedelta(minutes=25), dt.timedelta(minutes=5))  # push vanaf 25 min voor tot 5 min na opening
+DIGEST_HOURS = range(9, 19)                     # dagoverzicht: eerste run tussen 09:00 en 19:00
+
+
+CLUBS = [
+    {   # reserveren kan 10 dagen vooruit
+        "key": "degeeren", "name": "De Geeren Baarn", "short": "Geeren", "provider": "meetandplay",
+        "days_ahead": 10, "club_url": "https://meetandplay.nl/club/88192",
+        "opens": {"rolling_days": 10},     # elk tijdslot precies 10x24 uur vooraf
+    },
+    {   # Peakz Padel CUPRA Padel Dome, Middelhoefseweg 10; 28 dagen vooruit boekbaar
+        "key": "peakz-amersfoort", "name": "Peakz Amersfoort", "short": "Peakz", "provider": "foys",
+        "days_ahead": 28, "opens": {"days": 28, "at": "00:00"},
+        "organisation_id": "df82f4dd-fd87-4af5-9c2f-656fe1a44357",
+        "location_id": "527bd7b9-d8d3-4c43-a2cb-997e5baa0527",
+        "location_slug": "cupra-padel-dome",
+        "reservation_type_id": 6,   # "Baanreservering"
+    },
+    {   # Sportcentrum Kees, Kees Boekelaan 3; 3 weken vooruit boekbaar
+        "key": "kees-bilthoven", "name": "Kees Bilthoven", "short": "Kees", "provider": "bookaball",
+        "days_ahead": 21, "base_url": "https://sportcentrumkees.bookaball.com", "location_id": 195,
+        "opens": {"days": 21, "at": "00:00"},   # nieuwe dag om middernacht
+    },
+]
+# Niet automatisch te checken; wel een snelkoppeling in de app.
+# Boekvenster aangenomen: 14 dagen, nieuwe dag om 00:00 (niet te controleren).
+LINK_ONLY_CLUBS = [
+    {"key": "plaza-amersfoort", "name": "Plaza Padel Amersfoort", "short": "Plaza Amersfoort",
+     "url": "https://playtomic.com/clubs/plaza-padel-amersfoort", "opens": {"days": 14, "at": "00:00"}},
+    {"key": "plaza-laren", "name": "Plaza Padel Laren", "short": "Plaza Laren",
+     "url": "https://playtomic.com/clubs/plaza-padel-laren", "opens": {"days": 14, "at": "00:00"}},
+]
+ALL_CLUBS = CLUBS + LINK_ONLY_CLUBS
 
 
 def validate_config(cfg: dict) -> dict:
@@ -55,45 +92,24 @@ def validate_config(cfg: dict) -> dict:
         raise ValueError(f"ongeldige dagen: {days}")
     if not times or len(times) > 40 or any(not re.fullmatch(r"([01]\d|2[0-3]):[03]0", t) for t in times):
         raise ValueError(f"ongeldige starttijden: {times}")
-    return {"weekdays": days, "start_times": times}
+    keys = [c["key"] for c in ALL_CLUBS]
+    wanted = cfg.get("reminders", keys)            # ontbreekt: alle clubs aan
+    unknown = set(wanted) - set(keys)
+    if unknown:
+        raise ValueError(f"onbekende clubs voor herinneringen: {sorted(unknown)}")
+    return {"weekdays": days, "start_times": times, "reminders": [k for k in keys if k in wanted]}
 
 
 def load_config() -> dict:
     try:
         return validate_config(json.loads(CONFIG_FILE.read_text()))
     except FileNotFoundError:
-        return dict(DEFAULT_CONFIG)
+        return validate_config(DEFAULT_CONFIG)
 
 
 CONFIG = load_config()
 WEEKDAYS = {d: WEEKDAY_NAMES[d] for d in CONFIG["weekdays"]}
 START_TIMES = CONFIG["start_times"]
-
-CLUBS = [
-    {   # reserveren kan 10 dagen vooruit
-        "key": "degeeren", "name": "De Geeren Baarn", "short": "Geeren", "provider": "meetandplay",
-        "days_ahead": 10, "club_url": "https://meetandplay.nl/club/88192",
-    },
-    {   # Peakz Padel CUPRA Padel Dome, Middelhoefseweg 10
-        "key": "peakz-amersfoort", "name": "Peakz Amersfoort", "short": "Peakz", "provider": "foys",
-        "days_ahead": 14,
-        "organisation_id": "df82f4dd-fd87-4af5-9c2f-656fe1a44357",
-        "location_id": "527bd7b9-d8d3-4c43-a2cb-997e5baa0527",
-        "location_slug": "cupra-padel-dome",
-        "reservation_type_id": 6,   # "Baanreservering"
-    },
-    {   # Sportcentrum Kees, Kees Boekelaan 3; 3 weken vooruit boekbaar
-        "key": "kees-bilthoven", "name": "Kees Bilthoven", "short": "Kees", "provider": "bookaball",
-        "days_ahead": 21, "base_url": "https://sportcentrumkees.bookaball.com", "location_id": 195,
-    },
-]
-# Niet automatisch te checken; wel een snelkoppeling in de app.
-LINK_ONLY_CLUBS = [
-    {"key": "plaza-amersfoort", "name": "Plaza Padel Amersfoort",
-     "url": "https://playtomic.com/clubs/plaza-padel-amersfoort"},
-    {"key": "plaza-laren", "name": "Plaza Padel Laren",
-     "url": "https://playtomic.com/clubs/plaza-padel-laren"},
-]
 
 STATE_FILE = HERE / "state.json"
 SLOTS_FILE = HERE / "docs" / "slots.json"       # gelezen door de PWA
@@ -143,6 +159,32 @@ def booking_url(club: dict, day: dt.date) -> str:
                 + urllib.parse.urlencode({"daypart": "---", "date": day.isoformat(),
                                           "location": club["location_slug"]}))
     raise ValueError(club["provider"])
+
+
+def club_link(club: dict, day: dt.date) -> str:
+    return booking_url(club, day) if "provider" in club else club["url"]
+
+
+def opening_time(club: dict, day: dt.date) -> dt.datetime:
+    """Moment waarop de (eerste gekozen starttijd van de) avond boekbaar wordt."""
+    o = club["opens"]
+    if "rolling_days" in o:
+        return (dt.datetime.combine(day, dt.time.fromisoformat(min(START_TIMES)))
+                - dt.timedelta(days=o["rolling_days"]))
+    return dt.datetime.combine(day - dt.timedelta(days=o["days"]), dt.time.fromisoformat(o["at"]))
+
+
+def openings(start: dt.datetime, end: dt.datetime, keys) -> list[dict]:
+    """Openingen in [start, end) van gekozen dagen bij de clubs in keys, op tijd gesorteerd."""
+    out = []
+    for club in ALL_CLUBS:
+        if club["key"] not in keys:
+            continue
+        for i in range(60):
+            day = start.date() + dt.timedelta(days=i)
+            if day.weekday() in WEEKDAYS and start <= (at := opening_time(club, day)) < end:
+                out.append({"at": at, "club": club, "day": day, "url": club_link(club, day)})
+    return sorted(out, key=lambda o: (o["at"], ALL_CLUBS.index(o["club"]), o["day"]))
 
 
 # ---- Meet & Play (Livewire) ----------------------------------------------
@@ -444,14 +486,94 @@ def format_message(slots: list[dict]) -> str:
     return "\n".join(lines)
 
 
+# ---- Herinneringen: wanneer gaat boeken open? -----------------------------
+def opening_line(o: dict) -> str:
+    line = f'{o["club"]["name"]} · {WEEKDAYS[o["day"].weekday()][:2]} {nice_date(o["day"].isoformat())}'
+    if "rolling_days" in o["club"]["opens"] and len(START_TIMES) > 1:
+        line += f' (elke starttijd {o["club"]["opens"]["rolling_days"]} dagen vooraf: {", ".join(START_TIMES)})'
+    return line
+
+
+def due_reminders(now: dt.datetime, sent: set[str]) -> list[dict]:
+    """Herinneringen die deze run verstuurd moeten worden: vlak voor een opening, en
+    één keer per dag een overzicht van wat er vandaag (en vannacht) opengaat."""
+    keys = set(CONFIG["reminders"])
+    out = []
+    groups: dict[dt.datetime, list[dict]] = {}
+    for o in openings(now - PRE_REMINDER[1], now + PRE_REMINDER[0], keys):
+        groups.setdefault(o["at"], []).append(o)
+    for at, items in sorted(groups.items()):
+        key = f"pre {at:%Y-%m-%d %H:%M}"
+        if key in sent:
+            continue
+        what = items[0]["club"]["name"] if len(items) == 1 else f"{len(items)} clubs"
+        actions = []
+        for o in items:
+            if len(actions) < 2 and all(a["url"] != o["url"] for a in actions):
+                actions.append({"action": "view", "label": f'Boek {o["club"]["short"]} {nice_date(o["day"].isoformat())}',
+                                "url": o["url"]})
+        out.append({"key": key, "slack": False, "priority": 4, "tags": ["alarm_clock"],
+                    "title": f"Om {at:%H:%M} gaat boeken open bij {what}",
+                    "message": "\n".join(opening_line(o) for o in items),
+                    "click": items[0]["url"],
+                    "actions": actions + [{"action": "view", "label": "Open app", "url": PWA_URL}]})
+    day_key = f"day {now:%Y-%m-%d}"
+    if now.hour in DIGEST_HOURS and day_key not in sent:
+        until = dt.datetime.combine(now.date() + dt.timedelta(days=1), dt.time(6))
+        items = openings(now, until, keys)
+        lines = [f'{o["at"]:%H:%M}{" (nacht)" if o["at"].date() > now.date() else ""} · {opening_line(o)}'
+                 for o in items]
+        out.append({"key": day_key, "slack": True, "priority": 3, "tags": ["calendar"],
+                    "title": "Vandaag gaat boeken open", "message": "\n".join(lines),
+                    "click": PWA_URL, "actions": [{"action": "view", "label": "Open app", "url": PWA_URL}],
+                    "empty": not items})
+    return out
+
+
+def send_reminder(r: dict, title_prefix: str = "") -> None:
+    if r.get("empty"):
+        return                                   # niets dat vandaag opengaat: geen bericht
+    send_ntfy(title_prefix + r["title"], r["message"], click=r["click"], actions=r["actions"],
+              priority=r["priority"], tags=r["tags"])
+    if r["slack"] and os.environ.get("SLACK_WEBHOOK_URL"):
+        try:
+            send_slack(f':alarm_clock: *{r["title"]}*\n' + "\n".join(f"• {l}" for l in r["message"].splitlines())
+                       + f"\n<{PWA_URL}|Open de padel-app>")
+        except Exception as e:
+            log(f"Slack-herinnering mislukt: {e!r}")
+
+
+def handle_reminders(state: dict, now: dt.datetime) -> None:
+    sent = set(state.get("reminders_sent", []))
+    for r in due_reminders(now, sent):
+        try:
+            send_reminder(r)
+            sent.add(r["key"])
+            log(f"Herinnering verstuurd: {r['key']}{' (niets vandaag)' if r.get('empty') else ''}")
+        except Exception as e:                   # volgende run (nog binnen het venster) opnieuw
+            log(f"Herinnering {r['key']} mislukt: {e!r}")
+    yesterday = (now.date() - dt.timedelta(days=1)).isoformat()
+    sent = sorted(k for k in sent if k.split(" ")[1] >= yesterday)
+    if sent:
+        state["reminders_sent"] = sent
+    else:
+        state.pop("reminders_sent", None)
+
+
 def write_slots_file(slots: list[dict], failed: list[str]) -> None:
     """Schrijf docs/slots.json voor de PWA (alleen als de inhoud verandert)."""
     max_ahead = max(c["days_ahead"] for c in CLUBS)
-    out = {"weekdays": sorted(WEEKDAYS), "start_times": START_TIMES, "errors": failed, "days": []}
+    now = dt.datetime.now().replace(second=0, microsecond=0)
+    out = {"weekdays": sorted(WEEKDAYS), "start_times": START_TIMES, "errors": failed,
+           "reminders": [{"key": c["key"], "club": c["name"], "on": c["key"] in CONFIG["reminders"]}
+                         for c in ALL_CLUBS],
+           "days": []}
     for day in candidate_days(max_ahead):
+        is_open = {c["key"]: opening_time(c, day) <= now for c in ALL_CLUBS}
         links = [{"club": c["name"], "url": booking_url(c, day), "auto": True}
                  for c in CLUBS if day in candidate_days(c["days_ahead"])]
-        links += [{"club": c["name"], "url": c["url"], "auto": False} for c in LINK_ONLY_CLUBS]
+        links += [{"club": c["name"], "url": c["url"], "auto": False}
+                  for c in LINK_ONLY_CLUBS if is_open[c["key"]]]
         out["days"].append({
             "date": day.strftime("%d-%m-%Y"), "iso": day.isoformat(),
             "weekday": WEEKDAYS[day.weekday()],
@@ -459,6 +581,10 @@ def write_slots_file(slots: list[dict], failed: list[str]) -> None:
                                          "booking_url")}
                       for s in sorted(slots, key=sort_key) if s["iso"] == day.isoformat()],
             "links": links,
+            # clubs waar deze avond nog niet boekbaar is, en wanneer dat wel kan
+            "opens": [{"club": c["name"], "at": f"{opening_time(c, day):%Y-%m-%dT%H:%M}",
+                       "auto": "provider" in c, "reminder": c["key"] in CONFIG["reminders"]}
+                      for c in ALL_CLUBS if not is_open[c["key"]]],
         })
     text = json.dumps(out, indent=2, ensure_ascii=False) + "\n"
     if not SLOTS_FILE.exists() or SLOTS_FILE.read_text() != text:
@@ -471,8 +597,23 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true", help="niet naar Slack sturen, niets opslaan")
     ap.add_argument("--test-slack", action="store_true", help="stuur een testbericht naar Slack")
     ap.add_argument("--test-ntfy", action="store_true", help="stuur een testpush via ntfy")
+    ap.add_argument("--test-reminder", action="store_true",
+                    help="stuur een voorbeeldherinnering voor de eerstvolgende opening")
     args = ap.parse_args()
     load_env()
+    now = dt.datetime.now().replace(second=0, microsecond=0)
+
+    if args.test_reminder:
+        nxt = openings(now, now + dt.timedelta(days=3), set(CONFIG["reminders"]))
+        if not nxt:
+            log("Geen opening in de komende 3 dagen (staan de herinneringen uit?)")
+            return 1
+        # doe alsof het nu 10 minuten voor die opening is
+        r = next(r for r in due_reminders(nxt[0]["at"] - dt.timedelta(minutes=10), set())
+                 if r["key"].startswith("pre "))
+        send_reminder(r, title_prefix="TEST · ")
+        log(f"Testherinnering verstuurd: {r['title']}")
+        return 0
 
     if args.test_slack:
         send_slack(":white_check_mark: Testbericht van de padelbaan-checker.")
@@ -529,6 +670,13 @@ def main() -> int:
             f"({s['durations']}, {s['price']}){'  [NIEUW]' if slot_key(s) in new_keys else ''}")
 
     if args.dry_run:
+        print("\n--- Openingen komende 48 uur (herinneringen aan: "
+              + ", ".join(CONFIG["reminders"]) + ") ---")
+        for o in openings(now, now + dt.timedelta(hours=48), {c["key"] for c in ALL_CLUBS}):
+            print(f'{o["at"]:%a %d-%m %H:%M}  {opening_line(o)}')
+        for r in due_reminders(now, set(state.get("reminders_sent", []))):
+            print("\n--- Herinnering nu (niet verstuurd) ---\n"
+                  + json.dumps({k: r[k] for k in ("title", "message", "click")}, indent=1, ensure_ascii=False))
         if new:
             print("\n--- Slack-bericht (niet verstuurd) ---\n" + format_message(new))
             ntfy_new_slots(new, send=lambda title, message, **kw: print(
@@ -539,6 +687,7 @@ def main() -> int:
         return 0
 
     write_slots_file(slots, failed)
+    handle_reminders(state, now)
     # Push: nieuwe banen + banen waarvan de push eerder mislukte (als ze nog vrij zijn).
     pending = [k for k in state.get("push_pending", []) if k in current and k not in new_keys]
     to_push = new + [current[k] for k in pending]
