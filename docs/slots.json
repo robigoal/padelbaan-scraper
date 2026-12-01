@@ -103,7 +103,17 @@
       "date": "03-12-2026",
       "iso": "2026-12-03",
       "weekday": "donderdag",
-      "slots": [],
+      "slots": [
+        {
+          "club": "Kees Bilthoven",
+          "start": "20:00",
+          "time": "20:00 - 21:00",
+          "durations": "60 min",
+          "court": "Dubbelbaan indoor",
+          "price": "€ 40,00",
+          "booking_url": "https://sportcentrumkees.bookaball.com/nl/bookings/create?club=195"
+        }
+      ],
       "links": [
         {
           "club": "De Geeren Baarn",
