@@ -112,6 +112,11 @@
       "slots": [],
       "links": [
         {
+          "club": "De Geeren Baarn",
+          "url": "https://meetandplay.nl/club/88192?date=14-12-2026&sport=padel&dayPart=evening",
+          "auto": true
+        },
+        {
           "club": "Peakz Amersfoort",
           "url": "https://www.peakzpadel.nl/reserveren/court-booking/reservation?daypart=---&date=2026-12-14&location=cupra-padel-dome",
           "auto": true
