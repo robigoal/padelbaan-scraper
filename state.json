@@ -13,7 +13,9 @@
     "peakz-amersfoort 30-12-2026 21:00 Baan 2",
     "peakz-amersfoort 30-12-2026 21:00 Pon Centre Court"
   ],
-  "failures": {},
+  "failures": {
+    "kees-bilthoven": 1
+  },
   "reminders_sent": [
     "day 2026-12-02",
     "day 2026-12-03",
