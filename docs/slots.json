@@ -77,7 +77,17 @@
       "date": "09-12-2026",
       "iso": "2026-12-09",
       "weekday": "woensdag",
-      "slots": [],
+      "slots": [
+        {
+          "club": "Peakz Amersfoort",
+          "start": "20:00",
+          "time": "20:00 - 21:30",
+          "durations": "90 min",
+          "court": "Baan 3",
+          "price": "€ 57,00",
+          "booking_url": "https://www.peakzpadel.nl/reserveren/court-booking/reservation?daypart=---&date=2026-12-09&location=cupra-padel-dome"
+        }
+      ],
       "links": [
         {
           "club": "De Geeren Baarn",
