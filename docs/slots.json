@@ -77,17 +77,7 @@
       "date": "09-12-2026",
       "iso": "2026-12-09",
       "weekday": "woensdag",
-      "slots": [
-        {
-          "club": "De Geeren Baarn",
-          "start": "21:00",
-          "time": "21:00 - 22:00",
-          "durations": "60 min",
-          "court": "P4 Heineken 0.0 Padelbaan 4",
-          "price": "€ 37,50",
-          "booking_url": "https://meetandplay.nl/club/88192?date=09-12-2026&sport=padel&dayPart=evening"
-        }
-      ],
+      "slots": [],
       "links": [
         {
           "club": "De Geeren Baarn",
@@ -557,15 +547,6 @@
       "iso": "2026-12-28",
       "weekday": "maandag",
       "slots": [
-        {
-          "club": "Peakz Amersfoort",
-          "start": "19:30",
-          "time": "19:30 - 20:30",
-          "durations": "60 min",
-          "court": "Baan 4",
-          "price": "€ 38,00",
-          "booking_url": "https://www.peakzpadel.nl/reserveren/court-booking/reservation?daypart=---&date=2026-12-28&location=cupra-padel-dome"
-        },
         {
           "club": "Peakz Amersfoort",
           "start": "20:00",
