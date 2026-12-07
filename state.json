@@ -32,17 +32,12 @@
     "peakz-amersfoort 30-12-2026 20:30 Baan 4",
     "peakz-amersfoort 30-12-2026 21:00 Baan 2",
     "peakz-amersfoort 30-12-2026 21:00 Pon Centre Court",
-    "peakz-amersfoort 31-12-2026 19:30 Baan 2",
-    "peakz-amersfoort 31-12-2026 20:00 Baan 2",
-    "peakz-amersfoort 31-12-2026 20:30 Baan 2",
     "peakz-amersfoort 31-12-2026 21:00 Baan 2",
     "peakz-amersfoort 31-12-2026 21:00 Baan 3"
   ],
   "failures": {},
   "reminders_sent": [
-    "day 2026-12-06",
     "day 2026-12-07",
-    "pre 2026-12-06 20:00",
     "pre 2026-12-07 00:00",
     "pre 2026-12-07 19:30"
   ]
