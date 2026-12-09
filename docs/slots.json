@@ -38,6 +38,11 @@
       "on": true
     },
     {
+      "key": "bussum",
+      "club": "PadelClub Bussum",
+      "on": true
+    },
+    {
       "key": "plaza-amersfoort",
       "club": "Plaza Padel Amersfoort",
       "on": true
@@ -79,6 +84,11 @@
         {
           "club": "Kees Bilthoven",
           "url": "https://sportcentrumkees.bookaball.com/nl/bookings/create?club=195",
+          "auto": true
+        },
+        {
+          "club": "PadelClub Bussum",
+          "url": "https://bussum.baanreserveren.nl/reservations/2026-12-9/sport/984",
           "auto": true
         },
         {
@@ -137,6 +147,11 @@
           "auto": true
         },
         {
+          "club": "PadelClub Bussum",
+          "url": "https://bussum.baanreserveren.nl/reservations/2026-12-10/sport/984",
+          "auto": true
+        },
+        {
           "club": "Plaza Padel Amersfoort",
           "url": "https://playtomic.com/clubs/plaza-padel-amersfoort",
           "auto": false
@@ -179,6 +194,11 @@
         {
           "club": "Kees Bilthoven",
           "url": "https://sportcentrumkees.bookaball.com/nl/bookings/create?club=195",
+          "auto": true
+        },
+        {
+          "club": "PadelClub Bussum",
+          "url": "https://bussum.baanreserveren.nl/reservations/2026-12-14/sport/984",
           "auto": true
         },
         {
@@ -234,6 +254,11 @@
         {
           "club": "Kees Bilthoven",
           "url": "https://sportcentrumkees.bookaball.com/nl/bookings/create?club=195",
+          "auto": true
+        },
+        {
+          "club": "PadelClub Bussum",
+          "url": "https://bussum.baanreserveren.nl/reservations/2026-12-16/sport/984",
           "auto": true
         },
         {
@@ -328,6 +353,11 @@
           "auto": true
         },
         {
+          "club": "PadelClub Bussum",
+          "url": "https://bussum.baanreserveren.nl/reservations/2026-12-17/sport/984",
+          "auto": true
+        },
+        {
           "club": "Plaza Padel Amersfoort",
           "url": "https://playtomic.com/clubs/plaza-padel-amersfoort",
           "auto": false
@@ -402,6 +432,11 @@
         {
           "club": "Kees Bilthoven",
           "url": "https://sportcentrumkees.bookaball.com/nl/bookings/create?club=195",
+          "auto": true
+        },
+        {
+          "club": "PadelClub Bussum",
+          "url": "https://bussum.baanreserveren.nl/reservations/2026-12-21/sport/984",
           "auto": true
         },
         {
@@ -486,6 +521,11 @@
         {
           "club": "Kees Bilthoven",
           "url": "https://sportcentrumkees.bookaball.com/nl/bookings/create?club=195",
+          "auto": true
+        },
+        {
+          "club": "PadelClub Bussum",
+          "url": "https://bussum.baanreserveren.nl/reservations/2026-12-23/sport/984",
           "auto": true
         },
         {
@@ -580,6 +620,11 @@
           "club": "Kees Bilthoven",
           "url": "https://sportcentrumkees.bookaball.com/nl/bookings/create?club=195",
           "auto": true
+        },
+        {
+          "club": "PadelClub Bussum",
+          "url": "https://bussum.baanreserveren.nl/reservations/2026-12-24/sport/984",
+          "auto": true
         }
       ],
       "opens": [
@@ -655,6 +700,12 @@
         {
           "club": "De Geeren Baarn",
           "at": "2026-12-18T19:30",
+          "auto": true,
+          "reminder": true
+        },
+        {
+          "club": "PadelClub Bussum",
+          "at": "2026-12-13T00:00",
           "auto": true,
           "reminder": true
         },
@@ -764,6 +815,12 @@
           "reminder": true
         },
         {
+          "club": "PadelClub Bussum",
+          "at": "2026-12-15T00:00",
+          "auto": true,
+          "reminder": true
+        },
+        {
           "club": "Plaza Padel Amersfoort",
           "at": "2026-12-16T00:00",
           "auto": false,
@@ -861,6 +918,12 @@
           "reminder": true
         },
         {
+          "club": "PadelClub Bussum",
+          "at": "2026-12-16T00:00",
+          "auto": true,
+          "reminder": true
+        },
+        {
           "club": "Plaza Padel Amersfoort",
           "at": "2026-12-17T00:00",
           "auto": false,
@@ -936,6 +999,12 @@
         {
           "club": "Kees Bilthoven",
           "at": "2026-12-14T00:00",
+          "auto": true,
+          "reminder": true
+        },
+        {
+          "club": "PadelClub Bussum",
+          "at": "2026-12-20T00:00",
           "auto": true,
           "reminder": true
         },
@@ -1042,6 +1111,12 @@
         {
           "club": "Kees Bilthoven",
           "at": "2026-12-16T00:00",
+          "auto": true,
+          "reminder": true
+        },
+        {
+          "club": "PadelClub Bussum",
+          "at": "2026-12-22T00:00",
           "auto": true,
           "reminder": true
         },
