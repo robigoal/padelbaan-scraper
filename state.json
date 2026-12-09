@@ -13,7 +13,6 @@
     "peakz-amersfoort 04-01-2027 20:30 Baan 2",
     "peakz-amersfoort 04-01-2027 21:00 Baan 4",
     "peakz-amersfoort 04-01-2027 21:00 Pon Centre Court",
-    "peakz-amersfoort 06-01-2027 20:30 Baan 4",
     "peakz-amersfoort 06-01-2027 21:00 Baan 2",
     "peakz-amersfoort 06-01-2027 21:00 Baan 3",
     "peakz-amersfoort 06-01-2027 21:00 Pon Centre Court",
@@ -21,10 +20,8 @@
     "peakz-amersfoort 21-12-2026 21:00 Pon Centre Court",
     "peakz-amersfoort 23-12-2026 21:00 Baan 2",
     "peakz-amersfoort 23-12-2026 21:00 Baan 3",
-    "peakz-amersfoort 23-12-2026 21:00 Pon Centre Court",
     "peakz-amersfoort 28-12-2026 21:00 Pon Centre Court",
-    "peakz-amersfoort 30-12-2026 21:00 Baan 2",
-    "peakz-amersfoort 30-12-2026 21:00 Pon Centre Court"
+    "peakz-amersfoort 30-12-2026 21:00 Baan 2"
   ],
   "failures": {},
   "reminders_sent": [
