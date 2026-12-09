@@ -62,56 +62,6 @@
   ],
   "days": [
     {
-      "date": "09-12-2026",
-      "iso": "2026-12-09",
-      "weekday": "woensdag",
-      "times": [
-        "19:30",
-        "20:00",
-        "20:30",
-        "21:00"
-      ],
-      "slots": [],
-      "links": [
-        {
-          "club": "De Geeren Baarn",
-          "url": "https://meetandplay.nl/club/88192?date=09-12-2026&sport=padel&dayPart=evening",
-          "auto": true
-        },
-        {
-          "club": "Peakz Amersfoort",
-          "url": "https://www.peakzpadel.nl/reserveren/court-booking/reservation?daypart=---&date=2026-12-09&location=cupra-padel-dome",
-          "auto": true
-        },
-        {
-          "club": "Kees Bilthoven",
-          "url": "https://sportcentrumkees.bookaball.com/nl/bookings/create?club=195",
-          "auto": true
-        },
-        {
-          "club": "PadelClub Bussum",
-          "url": "https://bussum.baanreserveren.nl/reservations/2026-12-9/sport/984",
-          "auto": true
-        },
-        {
-          "club": "Plaza Padel Amersfoort",
-          "url": "https://playtomic.com/clubs/plaza-padel-amersfoort",
-          "auto": false
-        },
-        {
-          "club": "Plaza Padel Laren",
-          "url": "https://playtomic.com/clubs/plaza-padel-laren",
-          "auto": false
-        },
-        {
-          "club": "The Bubble Club Blaricum",
-          "url": "https://playtomic.com/clubs/the-bubble-club-blaricum-premium-sports-and-social-club",
-          "auto": false
-        }
-      ],
-      "opens": []
-    },
-    {
       "date": "10-12-2026",
       "iso": "2026-12-10",
       "weekday": "donderdag",
