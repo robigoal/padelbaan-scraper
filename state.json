@@ -1,12 +1,7 @@
 {
   "available": [
     "degeeren 16-12-2026 21:00 P3 Sportze Padelbaan 3",
-    "degeeren 17-12-2026 20:00 P1 Zinineenbroodje.nl Padelbaan",
-    "degeeren 17-12-2026 20:00 P2 Rigter Makelaars Padelbaan",
-    "degeeren 17-12-2026 21:00 P3 Sportze Padelbaan 3",
-    "degeeren 17-12-2026 21:00 P4 Heineken 0.0 Padelbaan 4",
     "kees-bilthoven 10-12-2026 21:00 Dubbelbaan indoor",
-    "kees-bilthoven 17-12-2026 19:30 Dubbelbaan indoor",
     "kees-bilthoven 21-12-2026 19:30 Dubbelbaan indoor",
     "kees-bilthoven 21-12-2026 20:00 Dubbelbaan indoor",
     "kees-bilthoven 23-12-2026 21:00 Dubbelbaan indoor",
@@ -29,19 +24,9 @@
     "peakz-amersfoort 23-12-2026 21:00 Baan 2",
     "peakz-amersfoort 23-12-2026 21:00 Baan 3",
     "peakz-amersfoort 23-12-2026 21:00 Pon Centre Court",
-    "peakz-amersfoort 24-12-2026 19:30 Baan 2",
-    "peakz-amersfoort 24-12-2026 20:00 Baan 2",
-    "peakz-amersfoort 24-12-2026 20:30 Baan 2",
-    "peakz-amersfoort 24-12-2026 21:00 Baan 2",
-    "peakz-amersfoort 24-12-2026 21:00 Baan 3",
     "peakz-amersfoort 28-12-2026 21:00 Pon Centre Court",
     "peakz-amersfoort 30-12-2026 21:00 Baan 2",
-    "peakz-amersfoort 30-12-2026 21:00 Pon Centre Court",
-    "peakz-amersfoort 31-12-2026 19:30 Baan 2",
-    "peakz-amersfoort 31-12-2026 20:00 Baan 2",
-    "peakz-amersfoort 31-12-2026 20:30 Baan 2",
-    "peakz-amersfoort 31-12-2026 21:00 Baan 2",
-    "peakz-amersfoort 31-12-2026 21:00 Baan 3"
+    "peakz-amersfoort 30-12-2026 21:00 Pon Centre Court"
   ],
   "failures": {},
   "reminders_sent": [
