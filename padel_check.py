@@ -75,6 +75,13 @@ CLUBS = [
         "days_ahead": 21, "base_url": "https://sportcentrumkees.bookaball.com", "location_id": 195,
         "opens": {"days": 21, "at": "00:00"},   # nieuwe dag om middernacht
     },
+    {   # PadelClub Bussum (S&W), Struikheiweg 16; alleen zichtbaar na inloggen (eigen account
+        # van de gebruiker, als GitHub-secret). 2 indoor + 5 outdoor; "14 dagen vooruit" (dag +15 zichtbaar).
+        "key": "bussum", "name": "PadelClub Bussum", "short": "Bussum", "provider": "baanreserveren",
+        "days_ahead": 15, "base_url": "https://bussum.baanreserveren.nl", "sport_id": 984,
+        "env": ("BUSSUM_USERNAME", "BUSSUM_PASSWORD"),
+        "opens": {"days": 15, "at": "00:00"},   # tijdstip aangenomen
+    },
 ]
 # Niet automatisch te checken; wel een snelkoppeling in de app.
 # Boekvenster aangenomen: 14 dagen, nieuwe dag om 00:00 (niet te controleren).
@@ -197,6 +204,8 @@ def booking_url(club: dict, day: dt.date) -> str:
         return f'{club["club_url"]}?date={day:%d-%m-%Y}&sport=padel' + (f"&dayPart={dp}" if dp else "")
     if club["provider"] == "bookaball":
         return f'{club["base_url"]}/nl/bookings/create?club={club["location_id"]}'   # slaat clubkeuze over
+    if club["provider"] == "baanreserveren":
+        return f'{club["base_url"]}/reservations/{day.year}-{day.month}-{day.day}/sport/{club["sport_id"]}'
     if club["provider"] == "foys":
         return ("https://www.peakzpadel.nl/reserveren/court-booking/reservation?"
                 + urllib.parse.urlencode({"daypart": "---", "date": day.isoformat(),
@@ -398,7 +407,67 @@ def check_bookaball(club: dict) -> list[dict]:
     return found
 
 
-PROVIDERS = {"meetandplay": check_meetandplay, "foys": check_foys, "bookaball": check_bookaball}
+# ---- BaanReserveren / i-Reservations (PadelClub Bussum) ---------------------
+class NotConfigured(Exception):
+    """Club heeft inloggegevens nodig die (nog) niet zijn ingesteld: overslaan, geen fout."""
+
+
+def parse_baanreserveren(page: str, times: list[str]) -> list[dict]:
+    """Vrije indoorbanen uit de reserveringsmatrix. Elke rij is 15 min; een vrij blok van 30 min
+    staat als <td type="free"> in de rij van zijn begintijd. 60 min = blok op t en t+30, 90 min = t, t+30, t+60."""
+    names = dict(re.findall(r'<th class="header-name r-(\d+)[^"]*">([^<]+)<', page))
+    indoor = {r for r, info in re.findall(r'<th class="header-info r-(\d+)[^"]*">([^<]+)<', page)
+              if "indoor" in info.lower()}
+    free: set[tuple[str, str]] = set()          # (baan-id, begintijd van vrij half uur)
+    for t, row in re.findall(r'<tr[^>]*data-time="(\d\d:\d\d)"[^>]*>(.*?)</tr>', page, re.S):
+        for attrs in re.findall(r"<td([^>]*)>", row):
+            a = dict(re.findall(r'([\w-]+)="([^"]*)"', attrs))
+            r = re.search(r"\br-(\d+)", a.get("class", ""))
+            if a.get("type") == "free" and r and r.group(1) in indoor:
+                free.add((r.group(1), t))
+
+    def plus(t: str, minutes: int) -> str:
+        return (dt.datetime.strptime(t, "%H:%M") + dt.timedelta(minutes=minutes)).strftime("%H:%M")
+
+    found = []
+    for r in sorted(indoor):
+        for t in times:
+            for duration in (60, 90):
+                if all((r, plus(t, m)) in free for m in range(0, duration, 30)):
+                    found.append({"start": t, "time": f"{t} - {plus(t, duration)}", "court": names.get(r, f"Baan {r}").strip(),
+                                  "duration": duration, "price": "prijs op site"})
+    return found
+
+
+def check_baanreserveren(club: dict) -> list[dict]:
+    user, pwd = (os.environ.get(k, "") for k in club["env"])
+    if not user or not pwd:
+        raise NotConfigured(f"{' en '.join(club['env'])} niet ingesteld")
+    base = club["base_url"]
+    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+    opener.open(urllib.request.Request(base + "/", headers=UA), timeout=30).read()
+    data = urllib.parse.urlencode({"username": user, "password": pwd}).encode()
+    with opener.open(urllib.request.Request(base + "/auth/login", data=data, headers={**UA, "Referer": base + "/"}),
+                     timeout=30) as r:
+        page = r.read().decode("utf-8", "replace")
+    if "/auth/logout" not in page and "Uitloggen" not in page:
+        raise RuntimeError("inloggen mislukt (klopt het wachtwoord in de GitHub-secrets?)")
+    found = []
+    for day in candidate_days(club["days_ahead"]):
+        url = booking_url(club, day)
+        with opener.open(urllib.request.Request(url, headers=UA), timeout=30) as r:
+            if "reason=" in r.geturl():
+                raise RuntimeError("sessie verlopen of niet ingelogd")
+            page = r.read().decode("utf-8", "replace")
+        slots = parse_baanreserveren(page, times_for(day))
+        log(f"  {day:%d-%m-%Y}: {len(slots)} vrije slot(s) op relevante tijden"
+            + ("" if 'data-time="' in page else " (geen baanoverzicht: buiten venster of gesloten)"))
+        found += [{"day": day, **s} for s in slots]
+    return found
+
+
+PROVIDERS = {"meetandplay": check_meetandplay, "foys": check_foys, "bookaball": check_bookaball,
+             "baanreserveren": check_baanreserveren}
 
 
 def merge_durations(raw: list[dict], club: dict) -> list[dict]:
@@ -693,6 +762,9 @@ def main() -> int:
         log(f"{club['name']}:")
         try:
             club_slots = merge_durations(PROVIDERS[club["provider"]](club), club)
+        except NotConfigured as e:
+            log(f"  overgeslagen: {e}")
+            continue
         except Exception as e:  # netwerk- of site-wijziging; andere clubs gaan gewoon door
             log(f"  FOUT: {e!r}")
             failed.append(club["name"])

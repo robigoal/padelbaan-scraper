@@ -30,6 +30,7 @@ Eenmalig nodig: een fine-grained GitHub-token (alleen repo padelbaan-scraper,
 | De Geeren | elke starttijd precies 10 dagen vooraf (wo 20:00 → 10 dagen eerder om 20:00) |
 | Kees | 21 dagen vooraf, om 00:00 |
 | Peakz | 28 dagen vooraf, om 00:00 |
+| PadelClub Bussum | 14 dagen vooruit (dag +15 zichtbaar), tijdstip aangenomen 00:00 |
 | Plaza en The Bubble Club Blaricum (Playtomic) | aangenomen 14 dagen vooraf, om 00:00 (niet te controleren) |
 
 De checker kijkt bij elke club over het hele venster, dus banen die net boekbaar worden
@@ -40,6 +41,12 @@ per club aan/uit te zetten in de app (**Tijden** → *Herinneringen*, opgeslagen
 
 `state.json` → `reminders_sent` voorkomt dubbele herinneringen. Test: `python3 padel_check.py --test-reminder`.
 De app toont per avond bij clubs die nog niet open zijn wanneer dat wel kan.
+
+## PadelClub Bussum (inloggen nodig)
+Bussum (bussum.baanreserveren.nl) toont vrije banen alleen na inloggen. Het script logt in met
+jouw eigen account om **alleen te kijken** (indoorbanen Padel 6 en 7) en boekt nooit. Zet daarvoor
+zelf twee repository secrets: `BUSSUM_USERNAME` (je e-mail) en `BUSSUM_PASSWORD`. Zonder die
+secrets wordt Bussum overgeslagen.
 
 ## Pushmeldingen (ntfy)
 Naast Slack stuurt het script bij nieuwe vrije banen een push via [ntfy](https://ntfy.sh).
