@@ -110,6 +110,36 @@
   .primary:disabled { opacity: .6; }
   .tokenrow { display: flex; gap: 10px; align-items: center; }
   .tokenrow .field { flex: 1; min-width: 0; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--bg); padding: 4px; border-radius: 12px; margin-top: 12px; }
+  .seg.three { grid-template-columns: repeat(3, 1fr); }
+  .seg button { border: 0; border-radius: 9px; padding: 9px 4px; font: inherit; font-size: 14px; background: none; color: var(--text); cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--card); font-weight: 700; box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+  .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .week button, .cal button {
+    border: 1px solid var(--line); border-radius: 10px; background: none; color: var(--text);
+    font: inherit; cursor: pointer; padding: 6px 0; display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 48px;
+  }
+  .week button b, .cal button b { font-size: 14px; }
+  .week button small, .cal button small { font-size: 10px; color: var(--muted); line-height: 1.1; }
+  .week button.on, .cal button.on { background: var(--ok-bg); border-color: var(--ok); }
+  .cal button.custom { background: var(--ball); border-color: var(--ball); color: var(--btn-text); }
+  .cal button.custom small { color: var(--btn-text); }
+  .cal button.off b { text-decoration: line-through; color: var(--muted); }
+  .week button.sel, .cal button.sel { outline: 2px solid var(--brand); outline-offset: 1px; }
+  @media (prefers-color-scheme: dark) { .week button.sel, .cal button.sel { outline-color: var(--ball); } }
+  .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .cal .hd { text-align: center; font-size: 12px; color: var(--muted); padding: 2px 0; }
+  .cal .month { grid-column: 1 / -1; font-weight: 700; font-size: 14px; margin: 8px 0 2px; }
+  .cal button:disabled { opacity: .35; cursor: default; }
+  .editor { margin-top: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; }
+  .editor h4 { margin: 0; font-size: 16px; }
+  .presets { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+  .presets button { border: 1px solid var(--line); background: none; color: var(--text); border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; border: 1px solid var(--line); }
+  .tbtn { border: 1px solid var(--line); border-radius: 10px; background: none; color: var(--text); font: inherit; font-size: 14px; padding: 9px 0; cursor: pointer; }
+  .tbtn[aria-pressed="true"] { background: var(--ball); border-color: var(--ball); color: var(--btn-text); font-weight: 700; }
+  .day-sub { color: var(--muted); font-size: 13px; margin-top: 2px; }
   .linkbtn { background: none; border: 0; padding: 0; color: var(--muted); font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; }
 </style>
 </head>
@@ -121,7 +151,7 @@
     <div class="status">
       <span id="checked">Laden…</span>
       <div class="buttons">
-        <button class="refresh" id="toggleSettings" type="button" aria-expanded="false" aria-controls="settings">Tijden</button>
+        <button class="refresh" id="toggleSettings" type="button" aria-expanded="false" aria-controls="settings">Dagen</button>
         <button class="refresh" id="refresh" type="button">Vernieuwen</button>
       </div>
     </div>
@@ -130,15 +160,25 @@
 <main>
   <div class="wrap">
     <section id="settings" class="day settings" hidden>
-      <h2>Tijden en herinneringen</h2>
+      <h2>Speeldagen en herinneringen</h2>
       <p class="small">Geldt voor alle clubs. Indoor en dubbelbaan blijven altijd aan.</p>
-      <h3>Dagen</h3>
-      <div class="chips days" id="dayChips"></div>
-      <h3>Starttijden</h3>
-      <div class="chips times" id="timeChips"></div>
+      <div class="seg" role="group" aria-label="Weergave">
+        <button type="button" id="tabWeek" aria-pressed="true">Vaste week</button>
+        <button type="button" id="tabCal" aria-pressed="false">Kalender</button>
+      </div>
+      <div id="weekPane">
+        <p class="small">Op welke dagen zoek je normaal een baan, en hoe laat? Tik een dag aan.</p>
+        <div class="week" id="weekDays" style="margin-top:10px"></div>
+      </div>
+      <div id="calPane" hidden>
+        <p class="small">Per datum afwijken van je vaste week: een keer niet, of juist een andere dag of tijd.</p>
+        <div class="cal" id="calGrid" style="margin-top:6px"></div>
+        <div class="legend"><span><i style="background:var(--ok-bg);border-color:var(--ok)"></i>vaste week</span><span><i style="background:var(--ball);border-color:var(--ball)"></i>eigen tijden</span><span><i></i><s>12</s> overgeslagen</span></div>
+      </div>
+      <div class="editor" id="editor"></div>
       <h3>Herinneringen 🔔</h3>
       <div class="chips clubs" id="clubChips"></div>
-      <p class="small">Push vlak voordat boeken voor jouw avonden opengaat (ook om 00:00), plus overdag één overzicht van wat er die dag opengaat.</p>
+      <p class="small">Push vlak voordat boeken voor jouw speeldagen opengaat (ook om 00:00), plus overdag één overzicht van wat er die dag opengaat.</p>
       <h3>GitHub-token</h3>
       <div class="tokenrow">
         <input class="field" id="token" type="password" name="padel-token" autocomplete="one-time-code" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="github_pat_…">
@@ -155,14 +195,14 @@
         <li><b>De Geeren</b>: Meet &amp; Play opent op padel, die avond. Kies de tijd → <b>Toevoegen</b> → afrekenen met <b>iDEAL | Wero</b>.</li>
         <li><b>Peakz</b>: de boekpagina opent op de juiste dag. Log in, kies tijd en baan en reken af.</li>
         <li><b>Kees</b>: de boekpagina van Sportcentrum Kees opent. Kies padel, de datum en tijd, en reken af (kan ook in de Meet &amp; Play-app).</li>
-        <li><b>Plaza Padel</b> (met *): wordt niet automatisch gecheckt. De link opent Playtomic; boeken en betalen gaat in de Playtomic-app.</li>
+        <li><b>Plaza Padel</b> en <b>The Bubble Club</b> (met *): worden niet automatisch gecheckt. De link opent Playtomic; boeken en betalen gaat in de Playtomic-app.</li>
       </ol>
       <b>Wanneer gaat boeken open?</b>
       <ol>
         <li><b>De Geeren</b>: elke starttijd precies 10 dagen vooraf (wo 20:00 → 10 dagen eerder om 20:00).</li>
         <li><b>Kees</b>: 21 dagen vooraf, om 00:00.</li>
         <li><b>Peakz</b>: 28 dagen vooraf, om 00:00.</li>
-        <li><b>Plaza</b>: 14 dagen vooraf, om 00:00 (aangenomen, niet gecontroleerd).</li>
+        <li><b>Plaza</b> en <b>The Bubble Club</b>: 14 dagen vooraf, om 00:00 (aangenomen, niet gecontroleerd).</li>
       </ol>
     </div>
   </div>
@@ -187,6 +227,13 @@ const DEFAULT_REMINDERS = [
   { key: "kees-bilthoven", club: "Kees Bilthoven", on: true },
   { key: "plaza-amersfoort", club: "Plaza Padel Amersfoort", on: true },
   { key: "plaza-laren", club: "Plaza Padel Laren", on: true },
+  { key: "bubble-blaricum", club: "The Bubble Club Blaricum", on: true },
+];
+const WEEKDAY_FULL = ["maandag","dinsdag","woensdag","donderdag","vrijdag","zaterdag","zondag"];
+const PRESETS = [
+  { label: "Ochtend", from: "09:00", to: "11:00" },
+  { label: "Middag", from: "13:00", to: "15:00" },
+  { label: "Avond", from: "19:30", to: "21:00" },
 ];
 const ALL_TIMES = [];
 for (let m = 8 * 60; m <= 22 * 60; m += 30) ALL_TIMES.push(`${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`);
@@ -243,17 +290,36 @@ async function fetchLastCheck() {
 
 function toMin(t) { const [h, m] = t.split(":").map(Number); return h * 60 + m; }
 
-function summaryText(data) {
-  const days = (data.weekdays || []).map((d) => DAY_SHORT[d]);
-  const dayTxt = days.length === 7 ? "Elke dag" : days.length
-    ? (days.length > 1 ? days.slice(0, -1).join(", ") + " & " + days.at(-1) : days[0]) : "";
-  const times = data.start_times || [];
+function rangeText(times) {
+  if (!times || !times.length) return "";
   const contiguous = times.every((t, i) => i === 0 || toMin(t) - toMin(times[i - 1]) === 30);
-  const timeTxt = !times.length ? "" : times.length === 1 ? `start ${times[0]}`
-    : contiguous ? `start ${times[0]}–${times.at(-1)}` : `start ${times.join(", ")}`;
+  return times.length === 1 ? times[0] : contiguous ? `${times[0]}–${times.at(-1)}` : times.join(", ");
+}
+
+function patternOf(data) {
+  if (data.pattern) return data.pattern;
+  const p = {};   // oud formaat
+  (data.weekdays || []).forEach((d) => { p[String(d)] = data.start_times || []; });
+  return p;
+}
+
+function summaryText(data) {
+  const pat = patternOf(data);
+  const groups = [];   // dagen met dezelfde tijden samen: "ma, wo, do 19:30–21:00"
+  for (let d = 0; d < 7; d++) {
+    const t = pat[String(d)];
+    if (!t?.length) continue;
+    const g = groups.find((x) => x.key === t.join(","));
+    g ? g.days.push(DAY_SHORT[d]) : groups.push({ key: t.join(","), days: [DAY_SHORT[d]], times: t });
+  }
+  const parts = groups.map((g) => `${g.days.join(", ")} ${rangeText(g.times)}`);
+  const nDates = Object.keys(data.dates || {}).filter((iso) => iso >= todayIso()).length;
+  if (nDates) parts.push(`+${nDates} ${nDates === 1 ? "aanpassing" : "aanpassingen"}`);
+  if (!parts.length) parts.push("Geen vaste dagen");
   const rem = (data.reminders || []).filter((r) => r.on).length;
   const remTxt = data.reminders ? (rem ? `🔔 ${rem}` : "🔕") : "";
-  return [dayTxt.charAt(0).toUpperCase() + dayTxt.slice(1), timeTxt, "indoor dubbel", remTxt].filter(Boolean).join(" · ");
+  const txt = [...parts, "indoor dubbel", remTxt].filter(Boolean).join(" · ");
+  return txt.charAt(0).toUpperCase() + txt.slice(1);
 }
 
 // "2026-12-02T00:00" -> "vannacht 00:00" / "vandaag 20:00" / "morgen 20:00" / "wo 9 dec 20:00"
@@ -276,11 +342,13 @@ function render(data) {
   currentData = data;
   $("summary").textContent = summaryText(data);
   const today = todayIso();
-  const lastStart = Math.max(...(data.start_times || ["21:00"]).map(toMin));
-  const lateToday = new Date().getHours() * 60 + new Date().getMinutes() > lastStart; // laatste starttijd voorbij
-  const days = data.days.filter((d) => d.iso > today || (d.iso === today && !lateToday));
+  const nowMin = new Date().getHours() * 60 + new Date().getMinutes();
+  const timesOf = (d) => d.times || data.start_times || [];
+  // vandaag verbergen als de laatste gezochte starttijd voorbij is
+  const days = data.days.filter((d) => d.iso > today
+    || (d.iso === today && nowMin <= Math.max(...timesOf(d).map(toMin), 0)));
   if (!days.length) {
-    $("days").innerHTML = `<p class="msg">Geen woensdag of donderdag binnen het boekingsvenster.</p>`;
+    $("days").innerHTML = `<p class="msg">Geen speeldagen binnen het boekingsvenster. Tik op <b>Dagen</b> om ze te kiezen.</p>`;
     return;
   }
   const notice = (data.errors || []).length
@@ -302,14 +370,15 @@ function render(data) {
             <div class="slot-meta">${esc(s.court)} · ${esc(s.durations)} · <span style="white-space:nowrap">${esc(s.price)}</span></div>
             <a class="book" href="${esc(s.booking_url)}" target="_blank" rel="noopener">Boek ${esc(s.start)} →</a>
           </div>`).join("")
-      : anyOpen ? `<p class="none">Geen dubbelbaan vrij om ${esc((data.start_times || []).join(", "))}.</p>` : "";
+      : anyOpen ? `<p class="none">Geen dubbelbaan vrij om ${esc(timesOf(day).join(", "))}.</p>` : "";
     const opensHtml = opens.length
       ? `<div class="opens">Nog niet boekbaar:${opens.map((o) =>
           `<div>${esc(o.club)}${o.auto ? "" : "*"}: opent ${esc(whenLabel(o.at))}${o.reminder ? " 🔔" : ""}</div>`).join("")}</div>`
       : "";
     const links = (day.links || []).map((l) =>
       `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.club)}${l.auto ? "" : "*"}</a>`).join(" ");
-    return `<section class="day"><div class="day-head"><h2>${esc(dayLabel(day))}</h2>${badge}</div>${body}`
+    return `<section class="day"><div class="day-head"><h2>${esc(dayLabel(day))}</h2>${badge}</div>`
+      + `<div class="day-sub">start ${esc(rangeText(timesOf(day)))}</div>${body}`
       + (links ? `<div class="links">Zelf kijken:<br>${links}</div>` : "") + opensHtml + `</section>`;
   }).join("");
 }
@@ -332,12 +401,129 @@ async function load() {
   }
 }
 
-function buildChips() {
-  $("dayChips").innerHTML = DAY_SHORT.map((d, i) =>
-    `<label class="chip"><input type="checkbox" name="day" value="${i}"><span>${d}</span></label>`).join("");
-  $("timeChips").innerHTML = ALL_TIMES.map((t) =>
-    `<label class="chip"><input type="checkbox" name="time" value="${t}"><span>${t}</span></label>`).join("");
+// ---- Speeldagen bewerken: vaste week + afwijkingen per datum -------------------
+let draft = null;      // { pattern: {"3": [...]}, dates: {"2026-12-10": [...]} } dat je aan het bewerken bent
+let editing = null;    // { kind: "week", key: "3" } of { kind: "date", key: "2026-12-10" }
+
+const isoDate = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const weekdayIdx = (iso) => (new Date(`${iso}T12:00`).getDay() + 6) % 7;
+const patternTimes = (iso) => draft.pattern[String(weekdayIdx(iso))] || [];
+const effTimes = (iso) => (iso in draft.dates ? draft.dates[iso] : patternTimes(iso));
+function dateLabel(iso) {
+  const d = new Date(`${iso}T12:00`);
+  return `${WEEKDAY_FULL[weekdayIdx(iso)]} ${d.getDate()} ${MONTHS[d.getMonth()]}`;
 }
+function shortRange(t) { return !t?.length ? "–" : t.length === 1 ? t[0] : `${t[0]}-${t.at(-1)}`; }
+
+function renderWeek() {
+  $("weekDays").innerHTML = DAY_SHORT.map((d, i) => {
+    const t = draft.pattern[String(i)] || [];
+    const sel = editing?.kind === "week" && editing.key === String(i);
+    return `<button type="button" data-day="${i}" class="${t.length ? "on" : ""}${sel ? " sel" : ""}" aria-label="${WEEKDAY_FULL[i]}">`
+      + `<b>${d}</b><small>${esc(shortRange(t))}</small></button>`;
+  }).join("");
+}
+
+function renderCal() {
+  const today = new Date(); today.setHours(12, 0, 0, 0);
+  const start = new Date(today); start.setDate(start.getDate() - ((start.getDay() + 6) % 7));   // maandag
+  const todayStr = isoDate(today);
+  let html = DAY_SHORT.map((d) => `<div class="hd">${d}</div>`).join("");
+  for (let i = 0; i < 42; i++) {   // 6 weken: ruim over het langste boekvenster (4 weken)
+    const d = new Date(start); d.setDate(start.getDate() + i);
+    const iso = isoDate(d);
+    const past = iso < todayStr;
+    const t = effTimes(iso);
+    const cls = iso in draft.dates ? (t.length ? "custom" : "off") : t.length ? "on" : "";
+    const sel = editing?.kind === "date" && editing.key === iso;
+    const num = d.getDate() === 1 || i === 0 ? `${d.getDate()} ${MONTHS[d.getMonth()]}` : String(d.getDate());
+    html += `<button type="button" data-date="${iso}" class="${past ? "" : cls}${sel ? " sel" : ""}"${past ? " disabled" : ""} aria-label="${esc(dateLabel(iso))}">`
+      + `<b>${num}</b><small>${past ? "" : t.length ? esc(shortRange(t)) : ""}</small></button>`;
+  }
+  $("calGrid").innerHTML = html;
+}
+
+function timesHtml(times) {
+  const on = new Set(times);
+  return `<div class="presets">${PRESETS.map((p, i) => `<button type="button" data-preset="${i}">${p.label} ${p.from}–${p.to}</button>`).join("")}`
+    + `<button type="button" data-preset="clear">Wis</button></div>`
+    + `<div class="chips times">${ALL_TIMES.map((t) => `<button type="button" class="tbtn" data-time="${t}" aria-pressed="${on.has(t)}">${t}</button>`).join("")}</div>`;
+}
+
+function renderEditor() {
+  const ed = $("editor");
+  if (!editing) { ed.innerHTML = `<p class="small" style="margin:0">Tik een ${$("calPane").hidden ? "dag" : "datum"} aan om de tijden te kiezen.</p>`; return; }
+  if (editing.kind === "week") {
+    const t = draft.pattern[editing.key] || [];
+    ed.innerHTML = `<h4>Elke ${WEEKDAY_FULL[+editing.key]}</h4><p class="small">${t.length ? `Starttijd ${esc(rangeText(t))}` : "Geen vaste speeldag. Kies tijden om hem toe te voegen."}</p>` + timesHtml(t);
+    return;
+  }
+  const iso = editing.key;
+  const mode = !(iso in draft.dates) ? "pattern" : draft.dates[iso].length ? "custom" : "off";
+  const pt = patternTimes(iso);
+  const wd = WEEKDAY_FULL[weekdayIdx(iso)];
+  const note = mode === "pattern" ? (pt.length ? `Volgens je vaste week: start ${esc(rangeText(pt))}.` : `Je vaste week heeft op ${wd} niets, dus deze dag zoek je niet.`)
+    : mode === "off" ? "Deze dag sla je over." : "";
+  ed.innerHTML = `<h4>${esc(dateLabel(iso))}</h4>`
+    + `<div class="seg three" role="group"><button type="button" data-mode="pattern" aria-pressed="${mode === "pattern"}">Vaste week</button>`
+    + `<button type="button" data-mode="off" aria-pressed="${mode === "off"}">Niet spelen</button>`
+    + `<button type="button" data-mode="custom" aria-pressed="${mode === "custom"}">Eigen tijden</button></div>`
+    + (note ? `<p class="small">${note}</p>` : "")
+    + (mode === "custom" ? timesHtml(draft.dates[iso]) : "");
+}
+
+function renderSchedule() { renderWeek(); renderCal(); renderEditor(); }
+
+function setTimes(times) {
+  times = [...new Set(times)].sort();
+  if (editing.kind === "week") {
+    if (times.length) draft.pattern[editing.key] = times; else delete draft.pattern[editing.key];
+  } else {
+    draft.dates[editing.key] = times;
+  }
+  renderSchedule();
+}
+
+function currentTimes() {
+  return editing.kind === "week" ? (draft.pattern[editing.key] || []) : (draft.dates[editing.key] || []);
+}
+
+function showView(which) {
+  $("weekPane").hidden = which !== "week";
+  $("calPane").hidden = which !== "cal";
+  $("tabWeek").setAttribute("aria-pressed", String(which === "week"));
+  $("tabCal").setAttribute("aria-pressed", String(which === "cal"));
+  if (which === "week") {
+    const first = Object.keys(draft.pattern)[0];
+    editing = { kind: "week", key: editing?.kind === "week" ? editing.key : (first ?? "3") };
+  } else {
+    editing = editing?.kind === "date" ? editing : null;
+  }
+  renderSchedule();
+}
+
+$("settings").addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b || !draft) return;
+  if (b.dataset.day) { editing = { kind: "week", key: b.dataset.day }; renderSchedule(); }
+  else if (b.dataset.date) { editing = { kind: "date", key: b.dataset.date }; renderSchedule(); }
+  else if (b.dataset.mode) {
+    const iso = editing.key;
+    if (b.dataset.mode === "pattern") delete draft.dates[iso];
+    else if (b.dataset.mode === "off") draft.dates[iso] = [];
+    else draft.dates[iso] = draft.dates[iso]?.length ? draft.dates[iso] : (patternTimes(iso).length ? [...patternTimes(iso)] : ["20:00"]);
+    renderSchedule();
+  } else if (b.dataset.preset) {
+    if (b.dataset.preset === "clear") return setTimes([]);
+    const pr = PRESETS[+b.dataset.preset];
+    setTimes(ALL_TIMES.filter((t) => t >= pr.from && t <= pr.to));
+  } else if (b.dataset.time) {
+    const t = currentTimes();
+    setTimes(t.includes(b.dataset.time) ? t.filter((x) => x !== b.dataset.time) : [...t, b.dataset.time]);
+  }
+});
+$("tabWeek").addEventListener("click", () => showView("week"));
+$("tabCal").addEventListener("click", () => showView("cal"));
 
 function buildClubChips() {
   const list = currentData?.reminders || DEFAULT_REMINDERS;
@@ -346,10 +532,13 @@ function buildClubChips() {
 }
 
 function fillSettings() {
-  const days = new Set((currentData?.weekdays || [2, 3]).map(String));
-  const times = new Set(currentData?.start_times || ["20:00", "20:30", "21:00"]);
-  document.querySelectorAll('input[name="day"]').forEach((el) => { el.checked = days.has(el.value); });
-  document.querySelectorAll('input[name="time"]').forEach((el) => { el.checked = times.has(el.value); });
+  const today = todayIso();
+  draft = {
+    pattern: JSON.parse(JSON.stringify(currentData ? patternOf(currentData) : { "2": ["20:00", "20:30", "21:00"], "3": ["20:00", "20:30", "21:00"] })),
+    dates: Object.fromEntries(Object.entries(currentData?.dates || {}).filter(([iso]) => iso >= today)),
+  };
+  editing = null;
+  showView("week");
   buildClubChips();
   const saved = store.get();
   $("token").value = "";
@@ -362,12 +551,14 @@ function fillSettings() {
 }
 
 async function saveSettings() {
-  const days = [...document.querySelectorAll('input[name="day"]:checked')].map((el) => el.value);
-  const times = [...document.querySelectorAll('input[name="time"]:checked')].map((el) => el.value);
+  const today = todayIso();
+  const schedule = { pattern: draft.pattern,
+                     dates: Object.fromEntries(Object.entries(draft.dates).filter(([iso]) => iso >= today)) };
   const reminders = [...document.querySelectorAll('input[name="reminder"]:checked')].map((el) => el.value);
   const msg = $("saveMsg");
   msg.classList.remove("err");
-  if (!days.length || !times.length) { msg.textContent = "Kies minstens één dag en één starttijd."; msg.classList.add("err"); return; }
+  const anyDay = Object.keys(schedule.pattern).length || Object.values(schedule.dates).some((t) => t.length);
+  if (!anyDay) { msg.textContent = "Kies minstens één speeldag met een starttijd."; msg.classList.add("err"); return; }
   const typed = cleanToken($("token").value);
   const token = typed || store.get();
   if (!token) { msg.textContent = "Vul eerst je GitHub-token in."; msg.classList.add("err"); return; }
@@ -382,7 +573,7 @@ async function saveSettings() {
       method: "POST",
       headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json",
                  "X-GitHub-Api-Version": "2022-11-28", "Content-Type": "application/json" },
-      body: JSON.stringify({ ref: "main", inputs: { weekdays: days.join(","), start_times: times.join(","),
+      body: JSON.stringify({ ref: "main", inputs: { schedule: JSON.stringify(schedule),
                                                  reminders: reminders.join(",") || "none" } }),
     });
     if (r.status === 204) {
@@ -423,7 +614,6 @@ function fillTokenOnly() {
   $("token").placeholder = "Token opgeslagen op dit toestel";
 }
 
-buildChips();
 $("toggleSettings").addEventListener("click", () => {
   const panel = $("settings");
   const open = panel.hidden;

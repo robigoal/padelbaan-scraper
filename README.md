@@ -2,8 +2,7 @@
 
 Checkt elke 10 minuten bij **De Geeren Baarn** (KNLTB Meet & Play), **Peakz Amersfoort**
 (Foys) en **Sportcentrum Kees Bilthoven** (Bookaball) of er een **indoor dubbelbaan**
-(geen single court) vrij is op de ingestelde dagen en starttijden (standaard **woensdag of
-donderdag**, begintijd **20:00, 20:30 of 21:00**), binnen het boekingsvenster van elke club. Nieuwe vrije banen worden in Slack gemeld; dezelfde
+(geen single court) vrij is op de ingestelde speeldagen en starttijden, binnen het boekingsvenster van elke club. Nieuwe vrije banen worden in Slack gemeld; dezelfde
 baan wordt pas opnieuw gemeld als hij tussendoor bezet is geweest.
 
 ## Hoe het draait
@@ -15,9 +14,11 @@ De Slack Incoming Webhook staat als repository secret `SLACK_WEBHOOK_URL`.
   of `gh workflow run padel-check.yml`.
 - Pauzeren: `gh workflow disable padel-check.yml` (weer aan: `enable`).
 
-## Tijden instellen
-Dagen en starttijden staan in `config.json` en gelden voor alle clubs. In de app tik je op
-**Tijden**, kiest dagen en starttijden en tikt op **Opslaan**. De app start dan de workflow
+## Speeldagen instellen
+In `config.json` staat een **vaste week** (per weekdag de gezochte starttijden) plus
+**afwijkingen per datum** (andere tijden, of `[]` = die dag overslaan). In de app tik je op
+**Dagen**: onder *Vaste week* kies je per weekdag de tijden, onder *Kalender* pas je een
+losse datum aan (Vaste week / Niet spelen / Eigen tijden). **Opslaan** start de workflow
 `settings.yml`, die de invoer controleert, `config.json` bijwerkt en meteen een check draait.
 
 Eenmalig nodig: een fine-grained GitHub-token (alleen repo padelbaan-scraper,
@@ -29,7 +30,7 @@ Eenmalig nodig: een fine-grained GitHub-token (alleen repo padelbaan-scraper,
 | De Geeren | elke starttijd precies 10 dagen vooraf (wo 20:00 → 10 dagen eerder om 20:00) |
 | Kees | 21 dagen vooraf, om 00:00 |
 | Peakz | 28 dagen vooraf, om 00:00 |
-| Plaza (Playtomic) | aangenomen 14 dagen vooraf, om 00:00 (niet te controleren) |
+| Plaza en The Bubble Club Blaricum (Playtomic) | aangenomen 14 dagen vooraf, om 00:00 (niet te controleren) |
 
 De checker kijkt bij elke club over het hele venster, dus banen die net boekbaar worden
 worden ook gemeld (niet alleen banen die vrijkomen). Daarnaast zijn er **herinneringen**,
@@ -48,7 +49,7 @@ repository secret). Test: `python3 padel_check.py --test-ntfy`.
 ## App op je telefoon (PWA)
 https://robigoal.github.io/padelbaan-scraper/ — toont de vrije banen uit `docs/slots.json`
 met per baan een **Boek**-knop naar de boekpagina van die club op de juiste datum.
-Plaza Padel Amersfoort en Laren (Playtomic) staan er alleen als snelkoppeling in:
+Plaza Padel Amersfoort, Plaza Padel Laren en The Bubble Club Blaricum (Playtomic) staan er alleen als snelkoppeling in:
 Playtomic blokkeert geautomatiseerde toegang, dus die worden niet gecheckt.
 Installeren: open de link in Safari → Deel → *Zet op beginscherm* (Android/Chrome: *App installeren*).
 De app staat in `docs/` en wordt via GitHub Pages gehost.

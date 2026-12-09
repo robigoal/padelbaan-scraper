@@ -1,20 +1,31 @@
 {
-  "weekdays": [
-    0,
-    2,
-    3
-  ],
-  "start_times": [
-    "19:30",
-    "20:00",
-    "20:30",
-    "21:00"
-  ],
+  "pattern": {
+    "0": [
+      "19:30",
+      "20:00",
+      "20:30",
+      "21:00"
+    ],
+    "2": [
+      "19:30",
+      "20:00",
+      "20:30",
+      "21:00"
+    ],
+    "3": [
+      "19:30",
+      "20:00",
+      "20:30",
+      "21:00"
+    ]
+  },
+  "dates": {},
   "reminders": [
     "degeeren",
     "peakz-amersfoort",
     "kees-bilthoven",
     "plaza-amersfoort",
-    "plaza-laren"
+    "plaza-laren",
+    "bubble-blaricum"
   ]
 }

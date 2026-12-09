@@ -5,14 +5,20 @@ name: Instellingen opslaan
 on:
   workflow_dispatch:
     inputs:
-      weekdays:
-        description: "Dagen, komma-gescheiden (ma=0 ... zo=6), bv. 2,3"
-        required: true
-      start_times:
-        description: "Starttijden, komma-gescheiden (HH:MM, op :00 of :30), bv. 20:00,20:30"
-        required: true
+      schedule:
+        description: 'Speeldagen als JSON: {"pattern": {"3": ["20:00"]}, "dates": {"2026-12-12": ["09:00"]}}'
+        required: false
+        default: ""
       reminders:
         description: "Herinneringen per club, komma-gescheiden club-keys; 'none' = alles uit, leeg = ongewijzigd"
+        required: false
+        default: ""
+      weekdays:
+        description: "(oud) Dagen, komma-gescheiden (ma=0 ... zo=6)"
+        required: false
+        default: ""
+      start_times:
+        description: "(oud) Starttijden, komma-gescheiden"
         required: false
         default: ""
 
@@ -35,20 +41,26 @@ jobs:
       - name: Instellingen controleren en opslaan
         env:
           # via env, niet in het script geplakt: invoer wordt nooit als code uitgevoerd
+          IN_SCHEDULE: ${{ inputs.schedule }}
           IN_WEEKDAYS: ${{ inputs.weekdays }}
           IN_START_TIMES: ${{ inputs.start_times }}
           IN_REMINDERS: ${{ inputs.reminders }}
         run: |
           python3 - <<'EOF'
           import json, os, padel_check as p
-          rem = os.environ.get("IN_REMINDERS", "").strip()
-          cfg = p.validate_config({
-              "weekdays": [d for d in os.environ["IN_WEEKDAYS"].split(",") if d.strip()],
-              "start_times": [t for t in os.environ["IN_START_TIMES"].split(",") if t.strip()],
-              # leeg (oude app-versie): huidige herinneringen houden; 'none': alles uit
-              "reminders": p.CONFIG["reminders"] if not rem else
-                           [] if rem == "none" else [k.strip() for k in rem.split(",") if k.strip()],
-          })
+          env = lambda k: os.environ.get(k, "").strip()
+          if env("IN_SCHEDULE"):
+              sched = json.loads(env("IN_SCHEDULE"))
+              cfg = {"pattern": sched.get("pattern", {}), "dates": sched.get("dates", {})}
+          elif env("IN_WEEKDAYS"):              # oude app-versie
+              cfg = {"weekdays": env("IN_WEEKDAYS").split(","), "start_times": env("IN_START_TIMES").split(",")}
+          else:
+              cfg = {"pattern": p.CONFIG["pattern"], "dates": p.CONFIG["dates"]}
+          rem = env("IN_REMINDERS")
+          # leeg: huidige herinneringen houden; 'none': alles uit
+          cfg["reminders"] = p.CONFIG["reminders"] if not rem else \
+              [] if rem == "none" else [k.strip() for k in rem.split(",") if k.strip()]
+          cfg = p.validate_config(cfg)
           open("config.json", "w").write(json.dumps(cfg, indent=2) + "\n")
           print("Nieuwe instellingen:", cfg)
           EOF

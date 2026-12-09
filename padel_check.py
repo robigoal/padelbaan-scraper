@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 Checkt bij padelclubs rond Soest of er een indoor dubbelbaan (geen single court)
-vrij is op de ingestelde dagen en starttijden (config.json, in te stellen via de app;
-standaard woensdag/donderdag 20:00, 20:30 of 21:00).
+vrij is op de ingestelde dagen en starttijden (config.json, in te stellen via de app:
+een vaste week met starttijden per weekdag, plus per datum een afwijking).
 Nieuwe vrije banen worden gemeld via Slack (Incoming Webhook) en als pushmelding
 via ntfy (app op je telefoon, geheim topic in NTFY_TOPIC), en
 docs/slots.json wordt bijgewerkt voor de PWA.
@@ -12,7 +12,7 @@ Automatisch gecheckt:
   - Peakz Padel Amersfoort           (Foys, openbare API)
   - Sportcentrum Kees, Bilthoven     (Bookaball)
 Alleen als snelkoppeling in de app (Playtomic blokkeert geautomatiseerde toegang):
-  - Plaza Padel Amersfoort, Plaza Padel Laren
+  - Plaza Padel Amersfoort, Plaza Padel Laren, The Bubble Club Blaricum
 
 Gebruik:
   python3 padel_check.py              # check en meld nieuwe vrije banen in Slack
@@ -47,7 +47,10 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 CONFIG_FILE = HERE / "config.json"               # dagen + starttijden; aanpasbaar via de app
 WEEKDAY_NAMES = ["maandag", "dinsdag", "woensdag", "donderdag", "vrijdag", "zaterdag", "zondag"]
-DEFAULT_CONFIG = {"weekdays": [2, 3], "start_times": ["20:00", "20:30", "21:00"]}  # ma=0 ... zo=6
+# Vaste week (ma=0 ... zo=6 -> starttijden) plus per datum een afwijking ([] = die dag niet).
+DEFAULT_CONFIG = {"pattern": {"2": ["20:00", "20:30", "21:00"], "3": ["20:00", "20:30", "21:00"]},
+                  "dates": {}}
+TIME_RE = re.compile(r"([01]\d|2[0-3]):[03]0")
 FAILURES_BEFORE_ALERT = 3                        # na zoveel mislukte runs op rij: melding
 PRE_REMINDER = (dt.timedelta(minutes=25), dt.timedelta(minutes=5))  # push vanaf 25 min voor tot 5 min na opening
 DIGEST_HOURS = range(9, 19)                     # dagoverzicht: eerste run tussen 09:00 en 19:00
@@ -80,24 +83,54 @@ LINK_ONLY_CLUBS = [
      "url": "https://playtomic.com/clubs/plaza-padel-amersfoort", "opens": {"days": 14, "at": "00:00"}},
     {"key": "plaza-laren", "name": "Plaza Padel Laren", "short": "Plaza Laren",
      "url": "https://playtomic.com/clubs/plaza-padel-laren", "opens": {"days": 14, "at": "00:00"}},
+    {"key": "bubble-blaricum", "name": "The Bubble Club Blaricum", "short": "Bubble",
+     "url": "https://playtomic.com/clubs/the-bubble-club-blaricum-premium-sports-and-social-club",
+     "opens": {"days": 14, "at": "00:00"}},
 ]
 ALL_CLUBS = CLUBS + LINK_ONLY_CLUBS
 
 
-def validate_config(cfg: dict) -> dict:
-    """Controleer en normaliseer de instellingen; gooit ValueError bij iets ongeldigs."""
-    days = sorted({int(d) for d in cfg.get("weekdays", [])})
-    times = sorted({str(t).strip() for t in cfg.get("start_times", [])})
-    if not days or any(d < 0 or d > 6 for d in days):
-        raise ValueError(f"ongeldige dagen: {days}")
-    if not times or len(times) > 40 or any(not re.fullmatch(r"([01]\d|2[0-3]):[03]0", t) for t in times):
-        raise ValueError(f"ongeldige starttijden: {times}")
+def _times(raw, where: str) -> list[str]:
+    if not isinstance(raw, list):
+        raise ValueError(f"{where}: lijst met tijden verwacht")
+    times = sorted({str(t).strip() for t in raw})
+    if len(times) > 40 or any(not TIME_RE.fullmatch(t) for t in times):
+        raise ValueError(f"{where}: ongeldige starttijden {times}")
+    return times
+
+
+def validate_config(cfg: dict, today: dt.date | None = None) -> dict:
+    """Controleer en normaliseer de instellingen; gooit ValueError bij iets ongeldigs.
+    Oud formaat (weekdays + start_times) wordt omgezet naar een vaste week."""
+    today = today or dt.date.today()
+    if "pattern" not in cfg and "weekdays" in cfg:
+        cfg = {**cfg, "pattern": {str(d): cfg.get("start_times", []) for d in cfg["weekdays"]}}
+    pattern = {}
+    for d, times in (cfg.get("pattern") or {}).items():
+        if str(d) not in {str(i) for i in range(7)}:
+            raise ValueError(f"ongeldige weekdag: {d}")
+        if t := _times(times, WEEKDAY_NAMES[int(d)]):
+            pattern[str(int(d))] = t
+    dates = {}
+    for iso, times in (cfg.get("dates") or {}).items():
+        try:
+            day = dt.date.fromisoformat(str(iso))
+        except ValueError:
+            raise ValueError(f"ongeldige datum: {iso}") from None
+        if day < today:
+            continue                                # voorbij: opruimen
+        if day > today + dt.timedelta(days=120):
+            raise ValueError(f"datum te ver vooruit: {iso}")
+        dates[day.isoformat()] = _times(times, day.isoformat())
+    if len(dates) > 150:
+        raise ValueError("te veel datums")
     keys = [c["key"] for c in ALL_CLUBS]
     wanted = cfg.get("reminders", keys)            # ontbreekt: alle clubs aan
     unknown = set(wanted) - set(keys)
     if unknown:
         raise ValueError(f"onbekende clubs voor herinneringen: {sorted(unknown)}")
-    return {"weekdays": days, "start_times": times, "reminders": [k for k in keys if k in wanted]}
+    return {"pattern": dict(sorted(pattern.items())), "dates": dict(sorted(dates.items())),
+            "reminders": [k for k in keys if k in wanted]}
 
 
 def load_config() -> dict:
@@ -108,8 +141,18 @@ def load_config() -> dict:
 
 
 CONFIG = load_config()
-WEEKDAYS = {d: WEEKDAY_NAMES[d] for d in CONFIG["weekdays"]}
-START_TIMES = CONFIG["start_times"]
+
+
+def times_for(day: dt.date) -> list[str]:
+    """Gezochte starttijden op een dag: afwijking voor die datum, anders de vaste week."""
+    iso = day.isoformat()
+    if iso in CONFIG["dates"]:
+        return CONFIG["dates"][iso]
+    return CONFIG["pattern"].get(str(day.weekday()), [])
+
+
+def weekday_name(day: dt.date) -> str:
+    return WEEKDAY_NAMES[day.weekday()]
 
 STATE_FILE = HERE / "state.json"
 SLOTS_FILE = HERE / "docs" / "slots.json"       # gelezen door de PWA
@@ -134,23 +177,23 @@ def load_env() -> None:
 
 def candidate_days(days_ahead: int) -> list[dt.date]:
     today = dt.date.today()
-    return [d for d in (today + dt.timedelta(days=i) for i in range(days_ahead + 1))
-            if d.weekday() in WEEKDAYS]
+    return [d for d in (today + dt.timedelta(days=i) for i in range(days_ahead + 1)) if times_for(d)]
 
 
 def euro(amount: float) -> str:
     return f"€ {amount:.2f}".replace(".", ",")
 
 
-def meetandplay_daypart() -> str:
-    """Filter 'avond' alleen als alle gekozen tijden 's avonds vallen; anders alles."""
-    return "evening" if all(t >= "18:00" for t in START_TIMES) else ""
+def meetandplay_daypart(day: dt.date) -> str:
+    """Filter 'avond' alleen als alle gekozen tijden die dag 's avonds vallen; anders alles."""
+    times = times_for(day)
+    return "evening" if times and all(t >= "18:00" for t in times) else ""
 
 
 def booking_url(club: dict, day: dt.date) -> str:
     if club["provider"] == "meetandplay":
         # opent Meet & Play op Padel, juiste datum (en dagdeel avond als dat past)
-        dp = meetandplay_daypart()
+        dp = meetandplay_daypart(day)
         return f'{club["club_url"]}?date={day:%d-%m-%Y}&sport=padel' + (f"&dayPart={dp}" if dp else "")
     if club["provider"] == "bookaball":
         return f'{club["base_url"]}/nl/bookings/create?club={club["location_id"]}'   # slaat clubkeuze over
@@ -169,7 +212,7 @@ def opening_time(club: dict, day: dt.date) -> dt.datetime:
     """Moment waarop de (eerste gekozen starttijd van de) avond boekbaar wordt."""
     o = club["opens"]
     if "rolling_days" in o:
-        return (dt.datetime.combine(day, dt.time.fromisoformat(min(START_TIMES)))
+        return (dt.datetime.combine(day, dt.time.fromisoformat(min(times_for(day) or ["23:30"])))
                 - dt.timedelta(days=o["rolling_days"]))
     return dt.datetime.combine(day - dt.timedelta(days=o["days"]), dt.time.fromisoformat(o["at"]))
 
@@ -182,7 +225,7 @@ def openings(start: dt.datetime, end: dt.datetime, keys) -> list[dict]:
             continue
         for i in range(60):
             day = start.date() + dt.timedelta(days=i)
-            if day.weekday() in WEEKDAYS and start <= (at := opening_time(club, day)) < end:
+            if times_for(day) and start <= (at := opening_time(club, day)) < end:
                 out.append({"at": at, "club": club, "day": day, "url": club_link(club, day)})
     return sorted(out, key=lambda o: (o["at"], ALL_CLUBS.index(o["club"]), o["day"]))
 
@@ -257,12 +300,12 @@ def check_meetandplay(club: dict) -> list[dict]:
     for day in candidate_days(club["days_ahead"]):
         date_str = day.strftime("%d-%m-%Y")
         frag = mp.update({"tenantSportId": 2, "roofType": "INDOOR",   # 2 = padel
-                          "dayPart": meetandplay_daypart(), "date": date_str})
+                          "dayPart": meetandplay_daypart(day), "date": date_str})
         if mp.state.get("date") != date_str:
             log(f"  {date_str}: datum niet geaccepteerd (buiten boekingsvenster?)")
             continue
         offered = re.findall(r'wire:key="start-time-([\d:]+)"', frag)
-        wanted = [t for t in START_TIMES if t in offered]
+        wanted = [t for t in times_for(day) if t in offered]
         log(f"  {date_str}: starttijden {offered or '-'}; relevant {wanted or '-'}")
         for t in wanted:
             frag = mp.update({"time": t})
@@ -301,7 +344,7 @@ def check_foys(club: dict) -> list[dict]:
                 n_courts += 1
                 for ts in court.get("timeSlots", []):
                     start = ts["startTime"][11:16]
-                    if ts["startTime"][:10] != day.isoformat() or start not in START_TIMES \
+                    if ts["startTime"][:10] != day.isoformat() or start not in times_for(day) \
                             or not ts.get("isAvailable"):
                         continue
                     n_free += 1
@@ -344,7 +387,7 @@ def check_bookaball(club: dict) -> list[dict]:
         for duration in (60, 90):
             times = call("POST", "/api/bookings/times", {"date": day.isoformat(), "duration": duration}) or []
             for t in times:
-                if t.get("time") in START_TIMES and t.get("available") and not t.get("disabled"):
+                if t.get("time") in times_for(day) and t.get("available") and not t.get("disabled"):
                     n_free += 1
                     end = (dt.datetime.combine(day, dt.time.fromisoformat(t["time"]))
                            + dt.timedelta(minutes=duration)).strftime("%H:%M")
@@ -370,7 +413,7 @@ def merge_durations(raw: list[dict], club: dict) -> list[dict]:
         out.append({
             "club": club["name"], "club_key": club["key"], "club_short": club["short"],
             "date": day.strftime("%d-%m-%Y"), "iso": day.isoformat(),
-            "weekday": WEEKDAYS[day.weekday()], "start": start,
+            "weekday": weekday_name(day), "start": start,
             "time": first["time"], "court": court,
             "durations": "/".join(str(s["duration"]) for s in items) + " min",
             "price": first["price"] + (f' ({first["duration"]} min)' if len(items) > 1 else ""),
@@ -488,9 +531,10 @@ def format_message(slots: list[dict]) -> str:
 
 # ---- Herinneringen: wanneer gaat boeken open? -----------------------------
 def opening_line(o: dict) -> str:
-    line = f'{o["club"]["name"]} · {WEEKDAYS[o["day"].weekday()][:2]} {nice_date(o["day"].isoformat())}'
-    if "rolling_days" in o["club"]["opens"] and len(START_TIMES) > 1:
-        line += f' (elke starttijd {o["club"]["opens"]["rolling_days"]} dagen vooraf: {", ".join(START_TIMES)})'
+    times = times_for(o["day"])
+    line = f'{o["club"]["name"]} · {weekday_name(o["day"])[:2]} {nice_date(o["day"].isoformat())}'
+    if "rolling_days" in o["club"]["opens"] and len(times) > 1:
+        line += f' (elke starttijd {o["club"]["opens"]["rolling_days"]} dagen vooraf: {", ".join(times)})'
     return line
 
 
@@ -564,7 +608,7 @@ def write_slots_file(slots: list[dict], failed: list[str]) -> None:
     """Schrijf docs/slots.json voor de PWA (alleen als de inhoud verandert)."""
     max_ahead = max(c["days_ahead"] for c in CLUBS)
     now = dt.datetime.now().replace(second=0, microsecond=0)
-    out = {"weekdays": sorted(WEEKDAYS), "start_times": START_TIMES, "errors": failed,
+    out = {"pattern": CONFIG["pattern"], "dates": CONFIG["dates"], "errors": failed,
            "reminders": [{"key": c["key"], "club": c["name"], "on": c["key"] in CONFIG["reminders"]}
                          for c in ALL_CLUBS],
            "days": []}
@@ -576,7 +620,7 @@ def write_slots_file(slots: list[dict], failed: list[str]) -> None:
                   for c in LINK_ONLY_CLUBS if is_open[c["key"]]]
         out["days"].append({
             "date": day.strftime("%d-%m-%Y"), "iso": day.isoformat(),
-            "weekday": WEEKDAYS[day.weekday()],
+            "weekday": weekday_name(day), "times": times_for(day),
             "slots": [{k: s[k] for k in ("club", "start", "time", "durations", "court", "price",
                                          "booking_url")}
                       for s in sorted(slots, key=sort_key) if s["iso"] == day.isoformat()],
