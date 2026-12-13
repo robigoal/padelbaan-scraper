@@ -14,7 +14,9 @@
     ]
   },
   "dates": {},
-  "errors": [],
+  "errors": [
+    "Kees Bilthoven"
+  ],
   "reminders": [
     {
       "key": "degeeren",
@@ -175,24 +177,6 @@
       ],
       "slots": [
         {
-          "club": "Kees Bilthoven",
-          "start": "19:30",
-          "time": "19:30 - 21:00",
-          "durations": "90 min",
-          "court": "Dubbelbaan indoor",
-          "price": "€ 60,00",
-          "booking_url": "https://sportcentrumkees.bookaball.com/nl/bookings/create?club=195"
-        },
-        {
-          "club": "Kees Bilthoven",
-          "start": "20:00",
-          "time": "20:00 - 21:00",
-          "durations": "60 min",
-          "court": "Dubbelbaan indoor",
-          "price": "€ 40,00",
-          "booking_url": "https://sportcentrumkees.bookaball.com/nl/bookings/create?club=195"
-        },
-        {
           "club": "Peakz Amersfoort",
           "start": "21:00",
           "time": "21:00 - 22:00",
@@ -261,15 +245,6 @@
         "21:00"
       ],
       "slots": [
-        {
-          "club": "Kees Bilthoven",
-          "start": "21:00",
-          "time": "21:00 - 22:00",
-          "durations": "60/90 min",
-          "court": "Dubbelbaan indoor",
-          "price": "€ 40,00 (60 min)",
-          "booking_url": "https://sportcentrumkees.bookaball.com/nl/bookings/create?club=195"
-        },
         {
           "club": "Peakz Amersfoort",
           "start": "21:00",
@@ -347,15 +322,6 @@
       ],
       "slots": [
         {
-          "club": "Kees Bilthoven",
-          "start": "21:00",
-          "time": "21:00 - 22:00",
-          "durations": "60/90 min",
-          "court": "Dubbelbaan indoor",
-          "price": "€ 40,00 (60 min)",
-          "booking_url": "https://sportcentrumkees.bookaball.com/nl/bookings/create?club=195"
-        },
-        {
           "club": "Peakz Amersfoort",
           "start": "21:00",
           "time": "21:00 - 22:00",
@@ -420,42 +386,6 @@
         "21:00"
       ],
       "slots": [
-        {
-          "club": "Kees Bilthoven",
-          "start": "19:30",
-          "time": "19:30 - 20:30",
-          "durations": "60/90 min",
-          "court": "Dubbelbaan indoor",
-          "price": "€ 40,00 (60 min)",
-          "booking_url": "https://sportcentrumkees.bookaball.com/nl/bookings/create?club=195"
-        },
-        {
-          "club": "Kees Bilthoven",
-          "start": "20:00",
-          "time": "20:00 - 21:00",
-          "durations": "60/90 min",
-          "court": "Dubbelbaan indoor",
-          "price": "€ 40,00 (60 min)",
-          "booking_url": "https://sportcentrumkees.bookaball.com/nl/bookings/create?club=195"
-        },
-        {
-          "club": "Kees Bilthoven",
-          "start": "20:30",
-          "time": "20:30 - 21:30",
-          "durations": "60/90 min",
-          "court": "Dubbelbaan indoor",
-          "price": "€ 40,00 (60 min)",
-          "booking_url": "https://sportcentrumkees.bookaball.com/nl/bookings/create?club=195"
-        },
-        {
-          "club": "Kees Bilthoven",
-          "start": "21:00",
-          "time": "21:00 - 22:00",
-          "durations": "60/90 min",
-          "court": "Dubbelbaan indoor",
-          "price": "€ 40,00 (60 min)",
-          "booking_url": "https://sportcentrumkees.bookaball.com/nl/bookings/create?club=195"
-        },
         {
           "club": "Peakz Amersfoort",
           "start": "21:00",
