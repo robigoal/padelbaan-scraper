@@ -588,6 +588,15 @@
           "booking_url": "https://www.peakzpadel.nl/reserveren/court-booking/reservation?daypart=---&date=2027-01-04&location=cupra-padel-dome"
         },
         {
+          "club": "Kees Bilthoven",
+          "start": "21:00",
+          "time": "21:00 - 22:00",
+          "durations": "60/90 min",
+          "court": "Dubbelbaan indoor",
+          "price": "€ 40,00 (60 min)",
+          "booking_url": "https://sportcentrumkees.bookaball.com/nl/bookings/create?club=195"
+        },
+        {
           "club": "Peakz Amersfoort",
           "start": "21:00",
           "time": "21:00 - 22:00",
