@@ -200,15 +200,6 @@
           "booking_url": "https://meetandplay.nl/club/88192?date=16-12-2026&sport=padel&dayPart=evening"
         },
         {
-          "club": "Peakz Amersfoort",
-          "start": "20:00",
-          "time": "20:00 - 21:30",
-          "durations": "90 min",
-          "court": "Baan 3",
-          "price": "€ 57,00",
-          "booking_url": "https://www.peakzpadel.nl/reserveren/court-booking/reservation?daypart=---&date=2026-12-16&location=cupra-padel-dome"
-        },
-        {
           "club": "De Geeren Baarn",
           "start": "21:00",
           "time": "21:00 - 22:00",
@@ -606,6 +597,15 @@
         "21:00"
       ],
       "slots": [
+        {
+          "club": "Kees Bilthoven",
+          "start": "19:30",
+          "time": "19:30 - 20:30",
+          "durations": "60 min",
+          "court": "Dubbelbaan indoor",
+          "price": "€ 40,00",
+          "booking_url": "https://sportcentrumkees.bookaball.com/nl/bookings/create?club=195"
+        },
         {
           "club": "Peakz Amersfoort",
           "start": "20:30",
