@@ -703,15 +703,6 @@
       "slots": [
         {
           "club": "Peakz Amersfoort",
-          "start": "20:00",
-          "time": "20:00 - 21:00",
-          "durations": "60/90/120 min",
-          "court": "Baan 2",
-          "price": "€ 39,00 (60 min)",
-          "booking_url": "https://www.peakzpadel.nl/reserveren/court-booking/reservation?daypart=---&date=2027-01-13&location=cupra-padel-dome"
-        },
-        {
-          "club": "Peakz Amersfoort",
           "start": "20:30",
           "time": "20:30 - 21:30",
           "durations": "60/90 min",
