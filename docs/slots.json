@@ -172,15 +172,6 @@
           "court": "Dubbelbaan indoor",
           "price": "€ 40,00 (60 min)",
           "booking_url": "https://sportcentrumkees.bookaball.com/nl/bookings/create?club=195"
-        },
-        {
-          "club": "Peakz Amersfoort",
-          "start": "21:00",
-          "time": "21:00 - 22:00",
-          "durations": "60/120 min",
-          "court": "Baan 3",
-          "price": "€ 38,00 (60 min)",
-          "booking_url": "https://www.peakzpadel.nl/reserveren/court-booking/reservation?daypart=---&date=2026-12-23&location=cupra-padel-dome"
         }
       ],
       "links": [
@@ -339,15 +330,6 @@
           "court": "Dubbelbaan indoor",
           "price": "€ 40,00 (60 min)",
           "booking_url": "https://sportcentrumkees.bookaball.com/nl/bookings/create?club=195"
-        },
-        {
-          "club": "Peakz Amersfoort",
-          "start": "21:00",
-          "time": "21:00 - 22:00",
-          "durations": "60/120 min",
-          "court": "Baan 2",
-          "price": "€ 38,00 (60 min)",
-          "booking_url": "https://www.peakzpadel.nl/reserveren/court-booking/reservation?daypart=---&date=2026-12-30&location=cupra-padel-dome"
         }
       ],
       "links": [
