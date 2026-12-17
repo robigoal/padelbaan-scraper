@@ -21,9 +21,7 @@
     "peakz-amersfoort 13-01-2027 21:00 Pon Centre Court",
     "peakz-amersfoort 28-12-2026 21:00 Pon Centre Court"
   ],
-  "failures": {
-    "kees-bilthoven": 1
-  },
+  "failures": {},
   "reminders_sent": [
     "day 2026-12-16",
     "pre 2026-12-16 00:00"
