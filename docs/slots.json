@@ -345,6 +345,11 @@
       ],
       "links": [
         {
+          "club": "De Geeren Baarn",
+          "url": "https://meetandplay.nl/club/88192?date=30-12-2026&sport=padel&dayPart=evening",
+          "auto": true
+        },
+        {
           "club": "Peakz Amersfoort",
           "url": "https://www.peakzpadel.nl/reserveren/court-booking/reservation?daypart=---&date=2026-12-30&location=cupra-padel-dome",
           "auto": true
@@ -424,18 +429,17 @@
           "club": "Kees Bilthoven",
           "url": "https://sportcentrumkees.bookaball.com/nl/bookings/create?club=195",
           "auto": true
+        },
+        {
+          "club": "PadelClub Bussum",
+          "url": "https://bussum.baanreserveren.nl/reservations/2027-1-4/sport/984",
+          "auto": true
         }
       ],
       "opens": [
         {
           "club": "De Geeren Baarn",
           "at": "2026-12-25T19:30",
-          "auto": true,
-          "reminder": true
-        },
-        {
-          "club": "PadelClub Bussum",
-          "at": "2026-12-20T00:00",
           "auto": true,
           "reminder": true
         },
