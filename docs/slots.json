@@ -576,6 +576,21 @@
           "club": "PadelClub Bussum",
           "url": "https://bussum.baanreserveren.nl/reservations/2027-1-6/sport/984",
           "auto": true
+        },
+        {
+          "club": "Plaza Padel Amersfoort",
+          "url": "https://playtomic.com/clubs/plaza-padel-amersfoort",
+          "auto": false
+        },
+        {
+          "club": "Plaza Padel Laren",
+          "url": "https://playtomic.com/clubs/plaza-padel-laren",
+          "auto": false
+        },
+        {
+          "club": "The Bubble Club Blaricum",
+          "url": "https://playtomic.com/clubs/the-bubble-club-blaricum-premium-sports-and-social-club",
+          "auto": false
         }
       ],
       "opens": [
@@ -583,24 +598,6 @@
           "club": "De Geeren Baarn",
           "at": "2026-12-27T19:30",
           "auto": true,
-          "reminder": true
-        },
-        {
-          "club": "Plaza Padel Amersfoort",
-          "at": "2026-12-23T00:00",
-          "auto": false,
-          "reminder": true
-        },
-        {
-          "club": "Plaza Padel Laren",
-          "at": "2026-12-23T00:00",
-          "auto": false,
-          "reminder": true
-        },
-        {
-          "club": "The Bubble Club Blaricum",
-          "at": "2026-12-23T00:00",
-          "auto": false,
           "reminder": true
         }
       ]
@@ -692,6 +689,33 @@
       ],
       "slots": [
         {
+          "club": "Kees Bilthoven",
+          "start": "19:30",
+          "time": "19:30 - 20:30",
+          "durations": "60/90 min",
+          "court": "Dubbelbaan indoor",
+          "price": "€ 40,00 (60 min)",
+          "booking_url": "https://sportcentrumkees.bookaball.com/nl/bookings/create?club=195"
+        },
+        {
+          "club": "Kees Bilthoven",
+          "start": "20:00",
+          "time": "20:00 - 21:00",
+          "durations": "60/90 min",
+          "court": "Dubbelbaan indoor",
+          "price": "€ 40,00 (60 min)",
+          "booking_url": "https://sportcentrumkees.bookaball.com/nl/bookings/create?club=195"
+        },
+        {
+          "club": "Kees Bilthoven",
+          "start": "20:30",
+          "time": "20:30 - 21:30",
+          "durations": "60/90 min",
+          "court": "Dubbelbaan indoor",
+          "price": "€ 40,00 (60 min)",
+          "booking_url": "https://sportcentrumkees.bookaball.com/nl/bookings/create?club=195"
+        },
+        {
           "club": "Peakz Amersfoort",
           "start": "20:30",
           "time": "20:30 - 21:30",
@@ -699,6 +723,15 @@
           "court": "Baan 4",
           "price": "€ 39,00 (60 min)",
           "booking_url": "https://www.peakzpadel.nl/reserveren/court-booking/reservation?daypart=---&date=2027-01-13&location=cupra-padel-dome"
+        },
+        {
+          "club": "Kees Bilthoven",
+          "start": "21:00",
+          "time": "21:00 - 22:00",
+          "durations": "60/90 min",
+          "court": "Dubbelbaan indoor",
+          "price": "€ 40,00 (60 min)",
+          "booking_url": "https://sportcentrumkees.bookaball.com/nl/bookings/create?club=195"
         },
         {
           "club": "Peakz Amersfoort",
@@ -724,18 +757,17 @@
           "club": "Peakz Amersfoort",
           "url": "https://www.peakzpadel.nl/reserveren/court-booking/reservation?daypart=---&date=2027-01-13&location=cupra-padel-dome",
           "auto": true
+        },
+        {
+          "club": "Kees Bilthoven",
+          "url": "https://sportcentrumkees.bookaball.com/nl/bookings/create?club=195",
+          "auto": true
         }
       ],
       "opens": [
         {
           "club": "De Geeren Baarn",
           "at": "2027-01-03T19:30",
-          "auto": true,
-          "reminder": true
-        },
-        {
-          "club": "Kees Bilthoven",
-          "at": "2026-12-23T00:00",
           "auto": true,
           "reminder": true
         },
@@ -881,6 +913,136 @@
         {
           "club": "The Bubble Club Blaricum",
           "at": "2027-01-04T00:00",
+          "auto": false,
+          "reminder": true
+        }
+      ]
+    },
+    {
+      "date": "20-01-2027",
+      "iso": "2027-01-20",
+      "weekday": "woensdag",
+      "times": [
+        "19:30",
+        "20:00",
+        "20:30",
+        "21:00"
+      ],
+      "slots": [
+        {
+          "club": "Peakz Amersfoort",
+          "start": "20:00",
+          "time": "20:00 - 21:00",
+          "durations": "60/90/120 min",
+          "court": "Baan 3",
+          "price": "€ 39,00 (60 min)",
+          "booking_url": "https://www.peakzpadel.nl/reserveren/court-booking/reservation?daypart=---&date=2027-01-20&location=cupra-padel-dome"
+        },
+        {
+          "club": "Peakz Amersfoort",
+          "start": "20:00",
+          "time": "20:00 - 21:00",
+          "durations": "60/90/120 min",
+          "court": "Baan 4",
+          "price": "€ 39,00 (60 min)",
+          "booking_url": "https://www.peakzpadel.nl/reserveren/court-booking/reservation?daypart=---&date=2027-01-20&location=cupra-padel-dome"
+        },
+        {
+          "club": "Peakz Amersfoort",
+          "start": "20:30",
+          "time": "20:30 - 21:30",
+          "durations": "60/90 min",
+          "court": "Baan 3",
+          "price": "€ 39,00 (60 min)",
+          "booking_url": "https://www.peakzpadel.nl/reserveren/court-booking/reservation?daypart=---&date=2027-01-20&location=cupra-padel-dome"
+        },
+        {
+          "club": "Peakz Amersfoort",
+          "start": "20:30",
+          "time": "20:30 - 21:30",
+          "durations": "60/90 min",
+          "court": "Baan 4",
+          "price": "€ 39,00 (60 min)",
+          "booking_url": "https://www.peakzpadel.nl/reserveren/court-booking/reservation?daypart=---&date=2027-01-20&location=cupra-padel-dome"
+        },
+        {
+          "club": "Peakz Amersfoort",
+          "start": "21:00",
+          "time": "21:00 - 22:00",
+          "durations": "60/120 min",
+          "court": "Baan 2",
+          "price": "€ 39,00 (60 min)",
+          "booking_url": "https://www.peakzpadel.nl/reserveren/court-booking/reservation?daypart=---&date=2027-01-20&location=cupra-padel-dome"
+        },
+        {
+          "club": "Peakz Amersfoort",
+          "start": "21:00",
+          "time": "21:00 - 22:00",
+          "durations": "60/120 min",
+          "court": "Baan 3",
+          "price": "€ 39,00 (60 min)",
+          "booking_url": "https://www.peakzpadel.nl/reserveren/court-booking/reservation?daypart=---&date=2027-01-20&location=cupra-padel-dome"
+        },
+        {
+          "club": "Peakz Amersfoort",
+          "start": "21:00",
+          "time": "21:00 - 22:00",
+          "durations": "60/120 min",
+          "court": "Baan 4",
+          "price": "€ 39,00 (60 min)",
+          "booking_url": "https://www.peakzpadel.nl/reserveren/court-booking/reservation?daypart=---&date=2027-01-20&location=cupra-padel-dome"
+        },
+        {
+          "club": "Peakz Amersfoort",
+          "start": "21:00",
+          "time": "21:00 - 22:00",
+          "durations": "60/120 min",
+          "court": "Pon Centre Court",
+          "price": "€ 39,00 (60 min)",
+          "booking_url": "https://www.peakzpadel.nl/reserveren/court-booking/reservation?daypart=---&date=2027-01-20&location=cupra-padel-dome"
+        }
+      ],
+      "links": [
+        {
+          "club": "Peakz Amersfoort",
+          "url": "https://www.peakzpadel.nl/reserveren/court-booking/reservation?daypart=---&date=2027-01-20&location=cupra-padel-dome",
+          "auto": true
+        }
+      ],
+      "opens": [
+        {
+          "club": "De Geeren Baarn",
+          "at": "2027-01-10T19:30",
+          "auto": true,
+          "reminder": true
+        },
+        {
+          "club": "Kees Bilthoven",
+          "at": "2026-12-30T00:00",
+          "auto": true,
+          "reminder": true
+        },
+        {
+          "club": "PadelClub Bussum",
+          "at": "2027-01-05T00:00",
+          "auto": true,
+          "reminder": true
+        },
+        {
+          "club": "Plaza Padel Amersfoort",
+          "at": "2027-01-06T00:00",
+          "auto": false,
+          "reminder": true
+        },
+        {
+          "club": "Plaza Padel Laren",
+          "at": "2027-01-06T00:00",
+          "auto": false,
+          "reminder": true
+        },
+        {
+          "club": "The Bubble Club Blaricum",
+          "at": "2027-01-06T00:00",
           "auto": false,
           "reminder": true
         }
