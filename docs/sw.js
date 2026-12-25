@@ -1,5 +1,5 @@
 // Service worker: app-schil offline beschikbaar; beschikbaarheid altijd live ophalen.
-const CACHE = "padel-v10";
+const CACHE = "padel-v11";
 const SHELL = ["./", "index.html", "manifest.webmanifest",
                "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
 

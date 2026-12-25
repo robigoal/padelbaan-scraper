@@ -129,7 +129,11 @@
   @media (prefers-color-scheme: dark) { .week button.sel, .cal button.sel { outline-color: var(--ball); } }
   .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
   .cal .hd { text-align: center; font-size: 12px; color: var(--muted); padding: 2px 0; }
-  .cal .month { grid-column: 1 / -1; font-weight: 700; font-size: 14px; margin: 8px 0 2px; }
+  .calnav { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+  .calnav b { font-size: 16px; }
+  .calnav button { border: 1px solid var(--line); background: none; color: var(--text); border-radius: 10px; width: 44px; height: 38px; font: inherit; font-size: 20px; cursor: pointer; }
+  .calnav button:disabled { opacity: .3; cursor: default; }
+  .cal .blank { min-height: 48px; }
   .cal button:disabled { opacity: .35; cursor: default; }
   .editor { margin-top: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; }
   .editor h4 { margin: 0; font-size: 16px; }
@@ -172,6 +176,7 @@
       </div>
       <div id="calPane" hidden>
         <p class="small">Per datum afwijken van je vaste week: een keer niet, of juist een andere dag of tijd.</p>
+        <div class="calnav"><button type="button" data-nav="-1" id="calPrev" aria-label="Vorige maand">‹</button><b id="calTitle"></b><button type="button" data-nav="1" id="calNext" aria-label="Volgende maand">›</button></div>
         <div class="cal" id="calGrid" style="margin-top:6px"></div>
         <div class="legend"><span><i style="background:var(--ok-bg);border-color:var(--ok)"></i>vaste week</span><span><i style="background:var(--ball);border-color:var(--ball)"></i>eigen tijden</span><span><i></i><s>12</s> overgeslagen</span></div>
       </div>
@@ -427,21 +432,38 @@ function renderWeek() {
   }).join("");
 }
 
-function renderCal() {
+const MONTHS_FULL = ["januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"];
+const CAL_AHEAD_DAYS = 180;   // zo ver vooruit kun je een datum instellen (server staat iets meer toe)
+let calMonth = null;          // eerste dag van de maand die de kalender toont
+
+function calBounds() {
   const today = new Date(); today.setHours(12, 0, 0, 0);
-  const start = new Date(today); start.setDate(start.getDate() - ((start.getDay() + 6) % 7));   // maandag
-  const todayStr = isoDate(today);
+  const last = new Date(today); last.setDate(last.getDate() + CAL_AHEAD_DAYS);
+  return { today, last, first: new Date(today.getFullYear(), today.getMonth(), 1, 12),
+           lastMonth: new Date(last.getFullYear(), last.getMonth(), 1, 12) };
+}
+
+function renderCal() {
+  const { today, last, first, lastMonth } = calBounds();
+  if (!calMonth || calMonth < first) calMonth = first;
+  if (calMonth > lastMonth) calMonth = lastMonth;
+  const todayStr = isoDate(today), lastStr = isoDate(last);
+  $("calTitle").textContent = `${MONTHS_FULL[calMonth.getMonth()]} ${calMonth.getFullYear()}`;
+  $("calPrev").disabled = calMonth <= first;
+  $("calNext").disabled = calMonth >= lastMonth;
   let html = DAY_SHORT.map((d) => `<div class="hd">${d}</div>`).join("");
-  for (let i = 0; i < 42; i++) {   // 6 weken: ruim over het langste boekvenster (4 weken)
-    const d = new Date(start); d.setDate(start.getDate() + i);
+  const lead = (calMonth.getDay() + 6) % 7;   // lege vakjes tot maandag
+  html += `<div class="blank"></div>`.repeat(lead);
+  const nDays = new Date(calMonth.getFullYear(), calMonth.getMonth() + 1, 0).getDate();
+  for (let n = 1; n <= nDays; n++) {
+    const d = new Date(calMonth.getFullYear(), calMonth.getMonth(), n, 12);
     const iso = isoDate(d);
-    const past = iso < todayStr;
+    const out = iso < todayStr || iso > lastStr;
     const t = effTimes(iso);
     const cls = iso in draft.dates ? (t.length ? "custom" : "off") : t.length ? "on" : "";
     const sel = editing?.kind === "date" && editing.key === iso;
-    const num = d.getDate() === 1 || i === 0 ? `${d.getDate()} ${MONTHS[d.getMonth()]}` : String(d.getDate());
-    html += `<button type="button" data-date="${iso}" class="${past ? "" : cls}${sel ? " sel" : ""}"${past ? " disabled" : ""} aria-label="${esc(dateLabel(iso))}">`
-      + `<b>${num}</b><small>${past ? "" : t.length ? esc(shortRange(t)) : ""}</small></button>`;
+    html += `<button type="button" data-date="${iso}" class="${out ? "" : cls}${sel ? " sel" : ""}"${out ? " disabled" : ""} aria-label="${esc(dateLabel(iso))}">`
+      + `<b>${n}</b><small>${out ? "" : t.length ? esc(shortRange(t)) : ""}</small></button>`;
   }
   $("calGrid").innerHTML = html;
 }
@@ -509,6 +531,10 @@ $("settings").addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (!b || !draft) return;
   if (b.dataset.day) { editing = { kind: "week", key: b.dataset.day }; renderSchedule(); }
+  else if (b.dataset.nav) {
+    calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() + Number(b.dataset.nav), 1, 12);
+    renderCal();
+  }
   else if (b.dataset.date) { editing = { kind: "date", key: b.dataset.date }; renderSchedule(); }
   else if (b.dataset.mode) {
     const iso = editing.key;

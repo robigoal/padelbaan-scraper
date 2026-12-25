@@ -126,7 +126,7 @@ def validate_config(cfg: dict, today: dt.date | None = None) -> dict:
             raise ValueError(f"ongeldige datum: {iso}") from None
         if day < today:
             continue                                # voorbij: opruimen
-        if day > today + dt.timedelta(days=120):
+        if day > today + dt.timedelta(days=186):
             raise ValueError(f"datum te ver vooruit: {iso}")
         dates[day.isoformat()] = _times(times, day.isoformat())
     if len(dates) > 150:
