@@ -36,9 +36,7 @@
     "peakz-amersfoort 28-12-2026 21:00 Pon Centre Court",
     "peakz-amersfoort 29-12-2026 21:00 Pon Centre Court"
   ],
-  "failures": {
-    "peakz-amersfoort": 1
-  },
+  "failures": {},
   "reminders_sent": [
     "day 2026-12-24"
   ]
