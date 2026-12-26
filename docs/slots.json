@@ -14,6 +14,27 @@
     ]
   },
   "dates": {
+    "2026-12-27": [
+      "09:00",
+      "09:30",
+      "10:00",
+      "10:30",
+      "11:00",
+      "11:30",
+      "12:00",
+      "12:30",
+      "13:00",
+      "13:30",
+      "14:00",
+      "14:30",
+      "15:00",
+      "15:30",
+      "16:00",
+      "16:30",
+      "17:00",
+      "17:30",
+      "18:00"
+    ],
     "2026-12-29": [
       "20:00",
       "20:30",
@@ -59,6 +80,441 @@
     }
   ],
   "days": [
+    {
+      "date": "27-12-2026",
+      "iso": "2026-12-27",
+      "weekday": "zondag",
+      "times": [
+        "09:00",
+        "09:30",
+        "10:00",
+        "10:30",
+        "11:00",
+        "11:30",
+        "12:00",
+        "12:30",
+        "13:00",
+        "13:30",
+        "14:00",
+        "14:30",
+        "15:00",
+        "15:30",
+        "16:00",
+        "16:30",
+        "17:00",
+        "17:30",
+        "18:00"
+      ],
+      "slots": [
+        {
+          "club": "De Geeren Baarn",
+          "start": "09:00",
+          "time": "09:00 - 09:30",
+          "durations": "30/60 min",
+          "court": "P1 Zinineenbroodje.nl Padelbaan",
+          "price": "€ 18,75 (30 min)",
+          "booking_url": "https://meetandplay.nl/club/88192?date=27-12-2026&sport=padel"
+        },
+        {
+          "club": "De Geeren Baarn",
+          "start": "09:00",
+          "time": "09:00 - 09:30",
+          "durations": "30/60 min",
+          "court": "P2 Rigter Makelaars Padelbaan",
+          "price": "€ 18,75 (30 min)",
+          "booking_url": "https://meetandplay.nl/club/88192?date=27-12-2026&sport=padel"
+        },
+        {
+          "club": "De Geeren Baarn",
+          "start": "09:00",
+          "time": "09:00 - 10:00",
+          "durations": "60 min",
+          "court": "P3 Sportze Padelbaan 3",
+          "price": "€ 37,50",
+          "booking_url": "https://meetandplay.nl/club/88192?date=27-12-2026&sport=padel"
+        },
+        {
+          "club": "De Geeren Baarn",
+          "start": "09:00",
+          "time": "09:00 - 09:30",
+          "durations": "30/60 min",
+          "court": "P4 Heineken 0.0 Padelbaan 4",
+          "price": "€ 18,75 (30 min)",
+          "booking_url": "https://meetandplay.nl/club/88192?date=27-12-2026&sport=padel"
+        },
+        {
+          "club": "Kees Bilthoven",
+          "start": "09:00",
+          "time": "09:00 - 10:00",
+          "durations": "60 min",
+          "court": "Dubbelbaan indoor",
+          "price": "€ 37,50",
+          "booking_url": "https://sportcentrumkees.bookaball.com/nl/bookings/create?club=195"
+        },
+        {
+          "club": "Peakz Amersfoort",
+          "start": "09:00",
+          "time": "09:00 - 10:00",
+          "durations": "60 min",
+          "court": "Baan 4",
+          "price": "€ 32,00",
+          "booking_url": "https://www.peakzpadel.nl/reserveren/court-booking/reservation?daypart=---&date=2026-12-27&location=cupra-padel-dome"
+        },
+        {
+          "club": "De Geeren Baarn",
+          "start": "09:30",
+          "time": "09:30 - 10:00",
+          "durations": "30 min",
+          "court": "P1 Zinineenbroodje.nl Padelbaan",
+          "price": "€ 18,75",
+          "booking_url": "https://meetandplay.nl/club/88192?date=27-12-2026&sport=padel"
+        },
+        {
+          "club": "De Geeren Baarn",
+          "start": "09:30",
+          "time": "09:30 - 10:00",
+          "durations": "30 min",
+          "court": "P2 Rigter Makelaars Padelbaan",
+          "price": "€ 18,75",
+          "booking_url": "https://meetandplay.nl/club/88192?date=27-12-2026&sport=padel"
+        },
+        {
+          "club": "De Geeren Baarn",
+          "start": "09:30",
+          "time": "09:30 - 10:00",
+          "durations": "30 min",
+          "court": "P4 Heineken 0.0 Padelbaan 4",
+          "price": "€ 18,75",
+          "booking_url": "https://meetandplay.nl/club/88192?date=27-12-2026&sport=padel"
+        },
+        {
+          "club": "Kees Bilthoven",
+          "start": "11:00",
+          "time": "11:00 - 12:00",
+          "durations": "60/90 min",
+          "court": "Dubbelbaan indoor",
+          "price": "€ 37,50 (60 min)",
+          "booking_url": "https://sportcentrumkees.bookaball.com/nl/bookings/create?club=195"
+        },
+        {
+          "club": "Kees Bilthoven",
+          "start": "12:00",
+          "time": "12:00 - 13:00",
+          "durations": "60/90 min",
+          "court": "Dubbelbaan indoor",
+          "price": "€ 37,50 (60 min)",
+          "booking_url": "https://sportcentrumkees.bookaball.com/nl/bookings/create?club=195"
+        },
+        {
+          "club": "Kees Bilthoven",
+          "start": "12:30",
+          "time": "12:30 - 13:30",
+          "durations": "60 min",
+          "court": "Dubbelbaan indoor",
+          "price": "€ 37,50",
+          "booking_url": "https://sportcentrumkees.bookaball.com/nl/bookings/create?club=195"
+        },
+        {
+          "club": "De Geeren Baarn",
+          "start": "13:00",
+          "time": "13:00 - 14:00",
+          "durations": "60 min",
+          "court": "P3 Sportze Padelbaan 3",
+          "price": "€ 37,50",
+          "booking_url": "https://meetandplay.nl/club/88192?date=27-12-2026&sport=padel"
+        },
+        {
+          "club": "Kees Bilthoven",
+          "start": "13:00",
+          "time": "13:00 - 14:30",
+          "durations": "90 min",
+          "court": "Dubbelbaan indoor",
+          "price": "€ 56,25",
+          "booking_url": "https://sportcentrumkees.bookaball.com/nl/bookings/create?club=195"
+        },
+        {
+          "club": "Kees Bilthoven",
+          "start": "13:30",
+          "time": "13:30 - 14:30",
+          "durations": "60 min",
+          "court": "Dubbelbaan indoor",
+          "price": "€ 37,50",
+          "booking_url": "https://sportcentrumkees.bookaball.com/nl/bookings/create?club=195"
+        },
+        {
+          "club": "De Geeren Baarn",
+          "start": "14:00",
+          "time": "14:00 - 15:00",
+          "durations": "60 min",
+          "court": "P3 Sportze Padelbaan 3",
+          "price": "€ 37,50",
+          "booking_url": "https://meetandplay.nl/club/88192?date=27-12-2026&sport=padel"
+        },
+        {
+          "club": "De Geeren Baarn",
+          "start": "14:30",
+          "time": "14:30 - 15:00",
+          "durations": "30/60 min",
+          "court": "P1 Zinineenbroodje.nl Padelbaan",
+          "price": "€ 18,75 (30 min)",
+          "booking_url": "https://meetandplay.nl/club/88192?date=27-12-2026&sport=padel"
+        },
+        {
+          "club": "De Geeren Baarn",
+          "start": "15:00",
+          "time": "15:00 - 15:30",
+          "durations": "30 min",
+          "court": "P1 Zinineenbroodje.nl Padelbaan",
+          "price": "€ 18,75",
+          "booking_url": "https://meetandplay.nl/club/88192?date=27-12-2026&sport=padel"
+        },
+        {
+          "club": "De Geeren Baarn",
+          "start": "15:00",
+          "time": "15:00 - 16:00",
+          "durations": "60 min",
+          "court": "P3 Sportze Padelbaan 3",
+          "price": "€ 37,50",
+          "booking_url": "https://meetandplay.nl/club/88192?date=27-12-2026&sport=padel"
+        },
+        {
+          "club": "Peakz Amersfoort",
+          "start": "15:30",
+          "time": "15:30 - 16:30",
+          "durations": "60/90/120 min",
+          "court": "Pon Centre Court",
+          "price": "€ 33,00 (60 min)",
+          "booking_url": "https://www.peakzpadel.nl/reserveren/court-booking/reservation?daypart=---&date=2026-12-27&location=cupra-padel-dome"
+        },
+        {
+          "club": "De Geeren Baarn",
+          "start": "16:00",
+          "time": "16:00 - 17:00",
+          "durations": "60 min",
+          "court": "P3 Sportze Padelbaan 3",
+          "price": "€ 37,50",
+          "booking_url": "https://meetandplay.nl/club/88192?date=27-12-2026&sport=padel"
+        },
+        {
+          "club": "De Geeren Baarn",
+          "start": "16:00",
+          "time": "16:00 - 16:30",
+          "durations": "30/60/90/120 min",
+          "court": "P4 Heineken 0.0 Padelbaan 4",
+          "price": "€ 18,75 (30 min)",
+          "booking_url": "https://meetandplay.nl/club/88192?date=27-12-2026&sport=padel"
+        },
+        {
+          "club": "De Geeren Baarn",
+          "start": "16:30",
+          "time": "16:30 - 17:00",
+          "durations": "30/60/90/120 min",
+          "court": "P4 Heineken 0.0 Padelbaan 4",
+          "price": "€ 18,75 (30 min)",
+          "booking_url": "https://meetandplay.nl/club/88192?date=27-12-2026&sport=padel"
+        },
+        {
+          "club": "Peakz Amersfoort",
+          "start": "16:30",
+          "time": "16:30 - 18:00",
+          "durations": "90 min",
+          "court": "Baan 2",
+          "price": "€ 47,50",
+          "booking_url": "https://www.peakzpadel.nl/reserveren/court-booking/reservation?daypart=---&date=2026-12-27&location=cupra-padel-dome"
+        },
+        {
+          "club": "Peakz Amersfoort",
+          "start": "16:30",
+          "time": "16:30 - 18:00",
+          "durations": "90 min",
+          "court": "Baan 3",
+          "price": "€ 47,50",
+          "booking_url": "https://www.peakzpadel.nl/reserveren/court-booking/reservation?daypart=---&date=2026-12-27&location=cupra-padel-dome"
+        },
+        {
+          "club": "Peakz Amersfoort",
+          "start": "16:30",
+          "time": "16:30 - 17:30",
+          "durations": "60/120 min",
+          "court": "Pon Centre Court",
+          "price": "€ 32,00 (60 min)",
+          "booking_url": "https://www.peakzpadel.nl/reserveren/court-booking/reservation?daypart=---&date=2026-12-27&location=cupra-padel-dome"
+        },
+        {
+          "club": "De Geeren Baarn",
+          "start": "17:00",
+          "time": "17:00 - 17:30",
+          "durations": "30/60/90/120 min",
+          "court": "P1 Zinineenbroodje.nl Padelbaan",
+          "price": "€ 18,75 (30 min)",
+          "booking_url": "https://meetandplay.nl/club/88192?date=27-12-2026&sport=padel"
+        },
+        {
+          "club": "De Geeren Baarn",
+          "start": "17:00",
+          "time": "17:00 - 17:30",
+          "durations": "30/60/90/120 min",
+          "court": "P2 Rigter Makelaars Padelbaan",
+          "price": "€ 18,75 (30 min)",
+          "booking_url": "https://meetandplay.nl/club/88192?date=27-12-2026&sport=padel"
+        },
+        {
+          "club": "De Geeren Baarn",
+          "start": "17:00",
+          "time": "17:00 - 18:00",
+          "durations": "60 min",
+          "court": "P3 Sportze Padelbaan 3",
+          "price": "€ 37,50",
+          "booking_url": "https://meetandplay.nl/club/88192?date=27-12-2026&sport=padel"
+        },
+        {
+          "club": "De Geeren Baarn",
+          "start": "17:00",
+          "time": "17:00 - 17:30",
+          "durations": "30/60/90/120 min",
+          "court": "P4 Heineken 0.0 Padelbaan 4",
+          "price": "€ 18,75 (30 min)",
+          "booking_url": "https://meetandplay.nl/club/88192?date=27-12-2026&sport=padel"
+        },
+        {
+          "club": "Peakz Amersfoort",
+          "start": "17:00",
+          "time": "17:00 - 18:00",
+          "durations": "60/90/120 min",
+          "court": "Baan 4",
+          "price": "€ 31,00 (60 min)",
+          "booking_url": "https://www.peakzpadel.nl/reserveren/court-booking/reservation?daypart=---&date=2026-12-27&location=cupra-padel-dome"
+        },
+        {
+          "club": "Peakz Amersfoort",
+          "start": "17:00",
+          "time": "17:00 - 18:30",
+          "durations": "90 min",
+          "court": "Pon Centre Court",
+          "price": "€ 46,50",
+          "booking_url": "https://www.peakzpadel.nl/reserveren/court-booking/reservation?daypart=---&date=2026-12-27&location=cupra-padel-dome"
+        },
+        {
+          "club": "De Geeren Baarn",
+          "start": "17:30",
+          "time": "17:30 - 18:00",
+          "durations": "30/60/90/120 min",
+          "court": "P1 Zinineenbroodje.nl Padelbaan",
+          "price": "€ 18,75 (30 min)",
+          "booking_url": "https://meetandplay.nl/club/88192?date=27-12-2026&sport=padel"
+        },
+        {
+          "club": "De Geeren Baarn",
+          "start": "17:30",
+          "time": "17:30 - 18:00",
+          "durations": "30/60/90/120 min",
+          "court": "P2 Rigter Makelaars Padelbaan",
+          "price": "€ 18,75 (30 min)",
+          "booking_url": "https://meetandplay.nl/club/88192?date=27-12-2026&sport=padel"
+        },
+        {
+          "club": "De Geeren Baarn",
+          "start": "17:30",
+          "time": "17:30 - 18:00",
+          "durations": "30/60/90/120 min",
+          "court": "P4 Heineken 0.0 Padelbaan 4",
+          "price": "€ 18,75 (30 min)",
+          "booking_url": "https://meetandplay.nl/club/88192?date=27-12-2026&sport=padel"
+        },
+        {
+          "club": "Peakz Amersfoort",
+          "start": "17:30",
+          "time": "17:30 - 18:30",
+          "durations": "60 min",
+          "court": "Pon Centre Court",
+          "price": "€ 31,00",
+          "booking_url": "https://www.peakzpadel.nl/reserveren/court-booking/reservation?daypart=---&date=2026-12-27&location=cupra-padel-dome"
+        },
+        {
+          "club": "De Geeren Baarn",
+          "start": "18:00",
+          "time": "18:00 - 18:30",
+          "durations": "30/60/90/120 min",
+          "court": "P1 Zinineenbroodje.nl Padelbaan",
+          "price": "€ 18,75 (30 min)",
+          "booking_url": "https://meetandplay.nl/club/88192?date=27-12-2026&sport=padel"
+        },
+        {
+          "club": "De Geeren Baarn",
+          "start": "18:00",
+          "time": "18:00 - 18:30",
+          "durations": "30/60/90/120 min",
+          "court": "P2 Rigter Makelaars Padelbaan",
+          "price": "€ 18,75 (30 min)",
+          "booking_url": "https://meetandplay.nl/club/88192?date=27-12-2026&sport=padel"
+        },
+        {
+          "club": "De Geeren Baarn",
+          "start": "18:00",
+          "time": "18:00 - 19:00",
+          "durations": "60 min",
+          "court": "P3 Sportze Padelbaan 3",
+          "price": "€ 37,50",
+          "booking_url": "https://meetandplay.nl/club/88192?date=27-12-2026&sport=padel"
+        },
+        {
+          "club": "De Geeren Baarn",
+          "start": "18:00",
+          "time": "18:00 - 18:30",
+          "durations": "30/60/90/120 min",
+          "court": "P4 Heineken 0.0 Padelbaan 4",
+          "price": "€ 18,75 (30 min)",
+          "booking_url": "https://meetandplay.nl/club/88192?date=27-12-2026&sport=padel"
+        },
+        {
+          "club": "Peakz Amersfoort",
+          "start": "18:00",
+          "time": "18:00 - 19:00",
+          "durations": "60/120 min",
+          "court": "Baan 4",
+          "price": "€ 31,00 (60 min)",
+          "booking_url": "https://www.peakzpadel.nl/reserveren/court-booking/reservation?daypart=---&date=2026-12-27&location=cupra-padel-dome"
+        }
+      ],
+      "links": [
+        {
+          "club": "De Geeren Baarn",
+          "url": "https://meetandplay.nl/club/88192?date=27-12-2026&sport=padel",
+          "auto": true
+        },
+        {
+          "club": "Peakz Amersfoort",
+          "url": "https://www.peakzpadel.nl/reserveren/court-booking/reservation?daypart=---&date=2026-12-27&location=cupra-padel-dome",
+          "auto": true
+        },
+        {
+          "club": "Kees Bilthoven",
+          "url": "https://sportcentrumkees.bookaball.com/nl/bookings/create?club=195",
+          "auto": true
+        },
+        {
+          "club": "PadelClub Bussum",
+          "url": "https://bussum.baanreserveren.nl/reservations/2026-12-27/sport/984",
+          "auto": true
+        },
+        {
+          "club": "Plaza Padel Amersfoort",
+          "url": "https://playtomic.com/clubs/plaza-padel-amersfoort",
+          "auto": false
+        },
+        {
+          "club": "Plaza Padel Laren",
+          "url": "https://playtomic.com/clubs/plaza-padel-laren",
+          "auto": false
+        },
+        {
+          "club": "The Bubble Club Blaricum",
+          "url": "https://playtomic.com/clubs/the-bubble-club-blaricum-premium-sports-and-social-club",
+          "auto": false
+        }
+      ],
+      "opens": []
+    },
     {
       "date": "28-12-2026",
       "iso": "2026-12-28",
