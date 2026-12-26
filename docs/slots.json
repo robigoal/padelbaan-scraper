@@ -152,15 +152,6 @@
           "booking_url": "https://sportcentrumkees.bookaball.com/nl/bookings/create?club=195"
         },
         {
-          "club": "Peakz Amersfoort",
-          "start": "09:00",
-          "time": "09:00 - 10:00",
-          "durations": "60 min",
-          "court": "Baan 4",
-          "price": "€ 32,00",
-          "booking_url": "https://www.peakzpadel.nl/reserveren/court-booking/reservation?daypart=---&date=2026-12-27&location=cupra-padel-dome"
-        },
-        {
           "club": "De Geeren Baarn",
           "start": "09:30",
           "time": "09:30 - 10:00",
@@ -260,15 +251,6 @@
           "booking_url": "https://meetandplay.nl/club/88192?date=27-12-2026&sport=padel"
         },
         {
-          "club": "Peakz Amersfoort",
-          "start": "15:30",
-          "time": "15:30 - 16:30",
-          "durations": "60/90/120 min",
-          "court": "Pon Centre Court",
-          "price": "€ 33,00 (60 min)",
-          "booking_url": "https://www.peakzpadel.nl/reserveren/court-booking/reservation?daypart=---&date=2026-12-27&location=cupra-padel-dome"
-        },
-        {
           "club": "De Geeren Baarn",
           "start": "16:00",
           "time": "16:00 - 16:30",
@@ -356,15 +338,6 @@
           "durations": "60/90/120 min",
           "court": "Baan 4",
           "price": "€ 31,00 (60 min)",
-          "booking_url": "https://www.peakzpadel.nl/reserveren/court-booking/reservation?daypart=---&date=2026-12-27&location=cupra-padel-dome"
-        },
-        {
-          "club": "Peakz Amersfoort",
-          "start": "17:00",
-          "time": "17:00 - 18:30",
-          "durations": "90 min",
-          "court": "Pon Centre Court",
-          "price": "€ 46,50",
           "booking_url": "https://www.peakzpadel.nl/reserveren/court-booking/reservation?daypart=---&date=2026-12-27&location=cupra-padel-dome"
         },
         {
