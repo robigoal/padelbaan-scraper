@@ -189,15 +189,6 @@
         },
         {
           "club": "Kees Bilthoven",
-          "start": "10:00",
-          "time": "10:00 - 11:00",
-          "durations": "60 min",
-          "court": "Dubbelbaan indoor",
-          "price": "€ 37,50",
-          "booking_url": "https://sportcentrumkees.bookaball.com/nl/bookings/create?club=195"
-        },
-        {
-          "club": "Kees Bilthoven",
           "start": "11:00",
           "time": "11:00 - 12:00",
           "durations": "60/90 min",
