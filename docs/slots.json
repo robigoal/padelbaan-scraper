@@ -200,19 +200,28 @@
           "club": "Kees Bilthoven",
           "start": "11:00",
           "time": "11:00 - 12:00",
+          "durations": "60/90 min",
+          "court": "Dubbelbaan indoor",
+          "price": "€ 37,50 (60 min)",
+          "booking_url": "https://sportcentrumkees.bookaball.com/nl/bookings/create?club=195"
+        },
+        {
+          "club": "Kees Bilthoven",
+          "start": "12:00",
+          "time": "12:00 - 13:00",
+          "durations": "60/90 min",
+          "court": "Dubbelbaan indoor",
+          "price": "€ 37,50 (60 min)",
+          "booking_url": "https://sportcentrumkees.bookaball.com/nl/bookings/create?club=195"
+        },
+        {
+          "club": "Kees Bilthoven",
+          "start": "12:30",
+          "time": "12:30 - 13:30",
           "durations": "60 min",
           "court": "Dubbelbaan indoor",
           "price": "€ 37,50",
           "booking_url": "https://sportcentrumkees.bookaball.com/nl/bookings/create?club=195"
-        },
-        {
-          "club": "De Geeren Baarn",
-          "start": "13:00",
-          "time": "13:00 - 14:00",
-          "durations": "60 min",
-          "court": "P3 Sportze Padelbaan 3",
-          "price": "€ 37,50",
-          "booking_url": "https://meetandplay.nl/club/88192?date=27-12-2026&sport=padel"
         },
         {
           "club": "Kees Bilthoven",
