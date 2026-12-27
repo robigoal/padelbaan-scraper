@@ -108,24 +108,6 @@
       "slots": [
         {
           "club": "De Geeren Baarn",
-          "start": "14:30",
-          "time": "14:30 - 15:00",
-          "durations": "30/60 min",
-          "court": "P1 Zinineenbroodje.nl Padelbaan",
-          "price": "€ 18,75 (30 min)",
-          "booking_url": "https://meetandplay.nl/club/88192?date=27-12-2026&sport=padel"
-        },
-        {
-          "club": "De Geeren Baarn",
-          "start": "15:00",
-          "time": "15:00 - 15:30",
-          "durations": "30 min",
-          "court": "P1 Zinineenbroodje.nl Padelbaan",
-          "price": "€ 18,75",
-          "booking_url": "https://meetandplay.nl/club/88192?date=27-12-2026&sport=padel"
-        },
-        {
-          "club": "De Geeren Baarn",
           "start": "15:00",
           "time": "15:00 - 16:00",
           "durations": "60 min",
