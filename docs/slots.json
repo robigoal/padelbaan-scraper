@@ -107,33 +107,6 @@
       ],
       "slots": [
         {
-          "club": "De Geeren Baarn",
-          "start": "15:00",
-          "time": "15:00 - 16:00",
-          "durations": "60 min",
-          "court": "P3 Sportze Padelbaan 3",
-          "price": "€ 37,50",
-          "booking_url": "https://meetandplay.nl/club/88192?date=27-12-2026&sport=padel"
-        },
-        {
-          "club": "De Geeren Baarn",
-          "start": "16:00",
-          "time": "16:00 - 16:30",
-          "durations": "30/60/90/120 min",
-          "court": "P4 Heineken 0.0 Padelbaan 4",
-          "price": "€ 18,75 (30 min)",
-          "booking_url": "https://meetandplay.nl/club/88192?date=27-12-2026&sport=padel"
-        },
-        {
-          "club": "De Geeren Baarn",
-          "start": "16:30",
-          "time": "16:30 - 17:00",
-          "durations": "30/60/90/120 min",
-          "court": "P4 Heineken 0.0 Padelbaan 4",
-          "price": "€ 18,75 (30 min)",
-          "booking_url": "https://meetandplay.nl/club/88192?date=27-12-2026&sport=padel"
-        },
-        {
           "club": "Peakz Amersfoort",
           "start": "16:30",
           "time": "16:30 - 18:00",
@@ -185,15 +158,6 @@
           "durations": "60 min",
           "court": "P3 Sportze Padelbaan 3",
           "price": "€ 37,50",
-          "booking_url": "https://meetandplay.nl/club/88192?date=27-12-2026&sport=padel"
-        },
-        {
-          "club": "De Geeren Baarn",
-          "start": "17:00",
-          "time": "17:00 - 17:30",
-          "durations": "30/60/90/120 min",
-          "court": "P4 Heineken 0.0 Padelbaan 4",
-          "price": "€ 18,75 (30 min)",
           "booking_url": "https://meetandplay.nl/club/88192?date=27-12-2026&sport=padel"
         },
         {
