@@ -249,14 +249,7 @@
           "auto": false
         }
       ],
-      "opens": [
-        {
-          "club": "De Geeren Baarn",
-          "at": "2027-01-01T19:30",
-          "auto": true,
-          "reminder": true
-        }
-      ]
+      "opens": []
     },
     {
       "date": "13-01-2027",
